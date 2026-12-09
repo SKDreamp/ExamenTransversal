@@ -8,7 +8,8 @@ package com.fogoncito.examentransversal.model;
 
 public class NoPerecible extends Insumo implements EsMarca {
     public static String TIPO = "NoPerecible";
-    public static double PRECIOBASE = 5000;
+    private static final double PRECIOBASE = 5000.0;
+    private static final double PORCENTAJE = 1.10;
 
     private boolean primeraMarca;
     private static String unidadMedida;
@@ -59,7 +60,7 @@ public class NoPerecible extends Insumo implements EsMarca {
     public double calcularPrecioVenta(){
         double precioVenta = PRECIOBASE;
         if (esPrimeraMarca()){
-            return precioVenta * 1.10;
+            return precioVenta * PORCENTAJE;
         }
         return precioVenta;
     }
