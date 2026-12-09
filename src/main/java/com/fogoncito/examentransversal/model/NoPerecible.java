@@ -1,4 +1,4 @@
 package com.fogoncito.examentransversal.model;
 
-public class NoPerecible {
+public class NoPerecible extends Insumo {
 }
