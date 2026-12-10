@@ -16,7 +16,7 @@ public interface InsumoDao {
     void actualizar(Insumo insumo) throws PersistenciaException;
 
     //metodo para eliminar
-    void eliminar(int id) throws PersistenciaException;
+    void eliminar(String codigoSKU) throws PersistenciaException;
 
     //metodo para buscar por codigo ?? o por nombre?
 }

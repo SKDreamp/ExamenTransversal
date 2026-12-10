@@ -36,7 +36,7 @@ public class InsumoImpl implements InsumoDao{
     }
 
     @Override
-    public void eliminar(int id) throws PersistenciaException {
+    public void eliminar(String codigoSKU) throws PersistenciaException {
 
     }
 }
