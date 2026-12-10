@@ -1,6 +1,6 @@
 package com.fogoncito.examentransversal.model;
 
-/**
+/*
  * Clase relacionada con Insumo
  * Distribuidor lleva una lista de insumos a reponer su stock
  * y calcula el pesototal en kg
@@ -19,10 +19,10 @@ public class Distribuidor {
     private int stockPedido;
     private List<Insumo> insumos;
 
-    public Distribuidor(String rut, String nombreCompleto) {
+    public Distribuidor(String rut, String nombre) {
         this.insumos = new ArrayList<>();
         this.rut = rut;
-        this.nombre = nombreCompleto;
+        this.nombre = nombre;
     }
     // Getter y Setters
     public int getIdDistribuidor() {
@@ -84,6 +84,9 @@ public class Distribuidor {
         double total = 0.0;
         for (Insumo item : insumos) {
             total += item.getPesoKg();
+            if (total > 75){
+                throw new IllegalArgumentException("ERROR el limite del Peso total de Los insumos es de 75Kg ");
+            }
         }
         return total;
     }
