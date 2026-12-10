@@ -12,7 +12,7 @@ public class NoPerecible extends Insumo implements EsMarca {
     private static final double PORCENTAJE = 1.10;
 
     private boolean primeraMarca;
-    private static String unidadMedida;
+    private String unidadMedida;
     private int pesoNetoGramos;
 
     public NoPerecible(String codigoSKU,String nombre, double costo, int stock,String zonaAlmacenamiento,double pesoKg,boolean primeraMarca, String unidadMedida, int pesoNetoGramos) {
@@ -30,7 +30,7 @@ public class NoPerecible extends Insumo implements EsMarca {
         if (unidadMedida == null || unidadMedida.isBlank()){
             throw new IllegalArgumentException("ERROR: la unidad de medida no debe estar vacia");
         }else {
-            NoPerecible.unidadMedida = unidadMedida.trim();
+            this.unidadMedida = unidadMedida.trim();
         }
     }
 
