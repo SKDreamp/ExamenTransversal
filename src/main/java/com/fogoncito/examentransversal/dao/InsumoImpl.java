@@ -151,6 +151,18 @@ public class InsumoImpl implements InsumoDao{
 
     @Override
     public void eliminar(String codigoSKU) throws PersistenciaException {
+        // La eliminación se realiza utilizando la clave primaria del Insumo.
+        String sql = "DELETE FROM insumo WHERE codigo_sku = ?";
+        try (Connection connection = ConexionBD.getConnection();
+             PreparedStatement sentencia = connection.prepareStatement(sql)) {
+            sentencia.setString(1,codigoSKU);
+            int filasAfectadas = sentencia.executeUpdate();
+            if (filasAfectadas == 0){ // Si no se modifica ninguna fila, el Codigo solicitado no existe.
+                throw new PersistenciaException("Ocurrio un error el CodigoSKU de este material no existe!");
+            }
 
+        }catch (SQLException e){
+            throw new PersistenciaException("Ocurrio un error al conectar a la base de datos");
+        }
     }
 }
