@@ -1,4 +1,4 @@
-package com.fogoncito.examentransversal.dao;
+package com.fogoncito.examentransversal.Dao;
 
 import com.fogoncito.examentransversal.conexion.ConexionBD;
 import com.fogoncito.examentransversal.model.Bebestible;
@@ -6,14 +6,14 @@ import com.fogoncito.examentransversal.model.Insumo;
 import com.fogoncito.examentransversal.model.NoPerecible;
 import com.fogoncito.examentransversal.model.Perecible;
 
-import java.sql.Connection;
-import java.sql.PreparedStatement;
-import java.sql.ResultSet;
-import java.sql.SQLException;
+import java.sql.*;
 import java.util.ArrayList;
 import java.util.List;
 
 public class InsumoImpl implements InsumoDao{
+    private final static int TIPO_PERECIBLE = 1;
+    private final static int TIPO_NO_PERECIBLE = 2;
+    private final static int TIPO_BEBESTIBLE = 3;
 
     /** ESTRUCTURA DE INSERT PARA INSUMO
      * INSERT INTO insumo (codigo_sku, id_tipo, id_distribuidor,nombre,costo,
@@ -72,9 +72,6 @@ public class InsumoImpl implements InsumoDao{
                     insumo.setEstado(estado);
                 }
                 listado.add(insumo);
-
-
-
             }return listado;
 
         }catch (SQLException e){
@@ -85,7 +82,66 @@ public class InsumoImpl implements InsumoDao{
 
     @Override
     public void insertar(Insumo insumo) throws PersistenciaException {
+        try (Connection con = ConexionBD.getConnection()){ // try with resources para la conexion
 
+            if (insumo instanceof Perecible perecible){
+                try(PreparedStatement ps = con.prepareStatement(INSERT_PERECIBLE)) { // uso de los insert estaticos creados
+                    ps.setString(1,perecible.getCodigoSKU());
+                    ps.setInt(2,TIPO_PERECIBLE); // tipo Perecible = 1
+                    ps.setNull(3, Types.INTEGER);//considerar si mantenerlo
+                    ps.setString(4,perecible.getNombre());
+                    ps.setDouble(5,perecible.getCosto());
+                    ps.setDouble(6,perecible.calcularPrecioVenta());
+                    ps.setInt(7,perecible.getStock());
+                    ps.setString(8,perecible.getEstado());
+                    ps.setString(9,perecible.getZonaAlmacenamiento());
+                    ps.setDouble(10,perecible.getPesoKg());
+                    ps.setString(11,perecible.getMarca());
+                    ps.setDate(12,Date.valueOf(perecible.getFechaElaboracion()));
+                    ps.setDate(13,Date.valueOf(perecible.getFechaCaducidad()));
+                    ps.executeUpdate();
+                }
+            }else if (insumo instanceof NoPerecible noPerecible){
+                try (PreparedStatement ps = con.prepareStatement(INSERT_NO_PERECIBLE)){
+                    ps.setString(1,noPerecible.getCodigoSKU());
+                    ps.setInt(2, TIPO_NO_PERECIBLE); // tipo NO Perecible = 2
+                    ps.setNull(3, Types.INTEGER); // //considerar si mantenerlo
+                    ps.setString(4,noPerecible.getNombre());
+                    ps.setDouble(5,noPerecible.getCosto());
+                    ps.setDouble(6,noPerecible.calcularPrecioVenta());
+                    ps.setInt(7,noPerecible.getStock());
+                    ps.setString(8,noPerecible.getEstado());
+                    ps.setString(9,noPerecible.getZonaAlmacenamiento());
+                    ps.setDouble(10,noPerecible.getPesoKg());
+                    ps.setBoolean(11,noPerecible.esPrimeraMarca());
+                    ps.setString(12,noPerecible.getUnidadMedida());
+                    ps.setInt(13,noPerecible.getPesoNetoGramos());
+                    ps.executeUpdate();
+                }
+
+            }else if (insumo instanceof Bebestible bebestible){
+                try(PreparedStatement ps = con.prepareStatement(INSERT_BEBESTIBLE)){
+                    ps.setString(1,bebestible.getCodigoSKU());
+                    ps.setInt(2, TIPO_BEBESTIBLE); // tipo Bebestible = 3
+                    ps.setNull(3, Types.INTEGER); // //considerar si mantenerlo
+                    ps.setString(4,bebestible.getNombre());
+                    ps.setDouble(5,bebestible.getCosto());
+                    ps.setDouble(6,bebestible.calcularPrecioVenta());
+                    ps.setInt(7,bebestible.getStock());
+                    ps.setString(8,bebestible.getEstado());
+                    ps.setString(9,bebestible.getZonaAlmacenamiento());
+                    ps.setDouble(10,bebestible.getPesoKg());
+                    ps.setBoolean(11,bebestible.esPrimeraMarca());
+                    ps.setBoolean(12,bebestible.isGasificado());
+                    ps.setString(13,bebestible.getFormatoEnvase());
+                    ps.executeUpdate();
+                }
+            }else{
+                throw new PersistenciaException("ERROR: No se pudo identificar el tipo de insumo");
+            }
+        } catch (SQLException e) {
+            throw new PersistenciaException("ERROR: error al conectar a la base de datos");
+        }
     }
 
     @Override
