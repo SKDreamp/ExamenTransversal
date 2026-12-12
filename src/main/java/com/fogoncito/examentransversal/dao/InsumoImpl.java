@@ -179,7 +179,7 @@ public class InsumoImpl implements InsumoDao {
                 ps.setInt(1,TIPO_BEBESTIBLE);
                 ps.setInt(2,TIPO_BEBESTIBLE);// usamos el mismo atributo ya que cada distribuidor viene conectado por el tipo de insumo
                 ps.setBoolean(13, bebestible.esPrimeraMarca());
-                ps.setBoolean(16, bebestible.esPrimeraMarca());
+                ps.setBoolean(16, bebestible.isGasificado());
                 ps.setString(17, bebestible.getFormatoEnvase());
             }else {
                 throw new PersistenciaException("ERROR No se pudo identificar el tipo de insumo");
