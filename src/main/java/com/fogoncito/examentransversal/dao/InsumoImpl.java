@@ -51,8 +51,8 @@ public class InsumoImpl implements InsumoDao {
                 String zona_almacenamiento = rs.getString("zona_almacenamiento");
                 double peso_kg = rs.getDouble("peso_kg");
                 String marca = rs.getString("marca");
-                String fecha_elaboracion = rs.getString("estado");
-                String fecha_caducidad = rs.getString("estado");
+                String fecha_elaboracion = rs.getString("fecha_elaboracion");
+                String fecha_caducidad = rs.getString("fecha_caducidad");
                 boolean es_primera_marca = rs.getBoolean("es_primera_marca");
                 String unidad_medida = rs.getString("unidad_medida");
                 int peso_neto_g = rs.getInt("peso_neto_g");
@@ -89,7 +89,7 @@ public class InsumoImpl implements InsumoDao {
                 try(PreparedStatement ps = con.prepareStatement(INSERT_PERECIBLE)) { // uso de los insert estaticos creados
                     ps.setString(1,perecible.getCodigoSKU());
                     ps.setInt(2,TIPO_PERECIBLE); // tipo Perecible = 1
-                    ps.setNull(3, Types.INTEGER);//considerar si mantenerlo
+                    ps.setInt(3,TIPO_PERECIBLE);
                     ps.setString(4,perecible.getNombre());
                     ps.setDouble(5,perecible.getCosto());
                     ps.setDouble(6,perecible.calcularPrecioVenta());
@@ -106,7 +106,7 @@ public class InsumoImpl implements InsumoDao {
                 try (PreparedStatement ps = con.prepareStatement(INSERT_NO_PERECIBLE)){
                     ps.setString(1,noPerecible.getCodigoSKU());
                     ps.setInt(2, TIPO_NO_PERECIBLE); // tipo NO Perecible = 2
-                    ps.setNull(3, Types.INTEGER); // //considerar si mantenerlo
+                    ps.setInt(3, TIPO_NO_PERECIBLE); // //considerar si mantenerlo
                     ps.setString(4,noPerecible.getNombre());
                     ps.setDouble(5,noPerecible.getCosto());
                     ps.setDouble(6,noPerecible.calcularPrecioVenta());
@@ -124,7 +124,7 @@ public class InsumoImpl implements InsumoDao {
                 try(PreparedStatement ps = con.prepareStatement(INSERT_BEBESTIBLE)){
                     ps.setString(1,bebestible.getCodigoSKU());
                     ps.setInt(2, TIPO_BEBESTIBLE); // tipo Bebestible = 3
-                    ps.setNull(3, Types.INTEGER); // //considerar si mantenerlo
+                    ps.setInt(3, TIPO_BEBESTIBLE); // //considerar si mantenerlo
                     ps.setString(4,bebestible.getNombre());
                     ps.setDouble(5,bebestible.getCosto());
                     ps.setDouble(6,bebestible.calcularPrecioVenta());
