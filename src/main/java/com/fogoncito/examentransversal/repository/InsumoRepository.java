@@ -36,14 +36,10 @@ public class InsumoRepository {
         insumoDao.eliminar(codigoSku);
     }
 
-    public void actualizar_stock(Insumo insumo, List<Insumo> lista_stock ) throws PersistenciaException {
-        for (int i = 0; i < lista_stock.size(); i++){
-            if (lista_stock.get(i).getCodigoSKU().equals(insumo.getCodigoSKU())){
-                int nuevo_stock = lista_stock.get(i).getStock();
-                insumoDao.actualizarStock(insumo, nuevo_stock);
-            }
-        }
+    public void actualizar(Insumo insumo)throws PersistenciaException{
+        insumoDao.actualizar(insumo);
     }
+    
 
 
 
