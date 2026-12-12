@@ -82,6 +82,7 @@ public class InsumoImpl implements InsumoDao{
 
     @Override
     public void insertar(Insumo insumo) throws PersistenciaException {
+        int filasAfectadas;
         try (Connection con = ConexionBD.getConnection()){ // try with resources para la conexion
 
             if (insumo instanceof Perecible perecible){
@@ -99,7 +100,7 @@ public class InsumoImpl implements InsumoDao{
                     ps.setString(11,perecible.getMarca());
                     ps.setDate(12,Date.valueOf(perecible.getFechaElaboracion()));
                     ps.setDate(13,Date.valueOf(perecible.getFechaCaducidad()));
-                    ps.executeUpdate();
+                    filasAfectadas = ps.executeUpdate();
                 }
             }else if (insumo instanceof NoPerecible noPerecible){
                 try (PreparedStatement ps = con.prepareStatement(INSERT_NO_PERECIBLE)){
@@ -116,7 +117,7 @@ public class InsumoImpl implements InsumoDao{
                     ps.setBoolean(11,noPerecible.esPrimeraMarca());
                     ps.setString(12,noPerecible.getUnidadMedida());
                     ps.setInt(13,noPerecible.getPesoNetoGramos());
-                    ps.executeUpdate();
+                    filasAfectadas =  ps.executeUpdate();
                 }
 
             }else if (insumo instanceof Bebestible bebestible){
@@ -134,7 +135,7 @@ public class InsumoImpl implements InsumoDao{
                     ps.setBoolean(11,bebestible.esPrimeraMarca());
                     ps.setBoolean(12,bebestible.isGasificado());
                     ps.setString(13,bebestible.getFormatoEnvase());
-                    ps.executeUpdate();
+                    filasAfectadas = ps.executeUpdate();
                 }
             }else{
                 throw new PersistenciaException("ERROR: No se pudo identificar el tipo de insumo");
@@ -146,7 +147,16 @@ public class InsumoImpl implements InsumoDao{
 
     @Override
     public void actualizar(Insumo insumo) throws PersistenciaException {
+        String sentencia = "UPDATE insumo " +
+                "SET id_tipo = ?, id_distribuidor = ?, nombre = ?, costo = ?, precio_venta= ?, stock = ?, estado = ?," +
+                "zona_almacenamiento = ?, peso_kg = ?, marca = ?, fecha_elaboracion = ?, fecha_caducidad = ?, es_primera_marca = ?," +
+                "unidad_medida = ?, peso_neto_g = ?, gasificado = ?, formato_envase = ?" +
+                "WHERE codigo_sku = ?";
+        try(Connection con = ConexionBD.getConnection();
+            PreparedStatement ps = con.prepareStatement(sentencia)){
 
+
+        }
     }
 
     @Override
