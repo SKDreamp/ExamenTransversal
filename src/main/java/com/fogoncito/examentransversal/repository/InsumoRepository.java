@@ -35,6 +35,10 @@ public class InsumoRepository {
         listado.removeIf(insumo -> Objects.equals(codigoSku, insumo.getCodigoSKU()));
         insumoDao.eliminar(codigoSku);
     }
+
+    public void actualizar(Insumo insumo)throws PersistenciaException{
+        insumoDao.actualizar(insumo);
+    }
     
 
 
