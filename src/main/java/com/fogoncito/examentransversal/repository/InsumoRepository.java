@@ -8,6 +8,7 @@ import com.fogoncito.examentransversal.model.Insumo;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Objects;
 
 public class InsumoRepository {
     private final InsumoDao insumoDao;
@@ -19,6 +20,7 @@ public class InsumoRepository {
     }
 
     public List<Insumo>obtenerTodos(){
+        //Consultamos si la lista no esta vacia
         if (!listado.isEmpty()){
             return listado;
         }
@@ -28,6 +30,13 @@ public class InsumoRepository {
         listado.add(insumo);
         insumoDao.insertar(insumo);
     }
+
+    public void eliminar(String codigoSku)throws PersistenciaException{
+        listado.removeIf(insumo -> Objects.equals(codigoSku, insumo.getCodigoSKU()));
+        insumoDao.eliminar(codigoSku);
+    }
+    
+
 
 
 
