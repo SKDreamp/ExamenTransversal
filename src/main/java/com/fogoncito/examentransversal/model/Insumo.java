@@ -9,6 +9,8 @@ public abstract class Insumo {
     private String estado;
     private String zonaAlmacenamiento;
     private double pesoKg;
+    public static final String NO_VIGENTE = "No Vigente";
+
 
     protected Insumo (String codigoSKU,String nombre, double costo, int stock,String zonaAlmacenamiento,double pesoKg){
         setCodigoSKU(codigoSKU); setNombre(nombre); setCosto(costo);
@@ -18,6 +20,11 @@ public abstract class Insumo {
 
 
     //getters y setters
+    public boolean isVigente() { return !NO_VIGENTE.equals(estado); }
+
+    public void darDeBaja()    { this.estado = NO_VIGENTE; }
+
+    public void reactivar()    { this.estado = "Disponible"; calcularEstado(); } // vuelve según su stock
     public String getCodigoSKU() {return codigoSKU;}
 
     public void setCodigoSKU(String codigoSKU) {
@@ -81,14 +88,19 @@ public abstract class Insumo {
     public void inicializarEstado(){
         this.estado = "Disponible";
     }
-    public String calcularEstado(){
-        if(this.stock == 0){
-            return this.estado = "Agotado";
-        } else if (this.stock > 0 && this.stock <=10){
-           return this.estado = "Stock Bajo";
-        }else {
-           return this.estado = "Disponible";
+
+    public String calcularEstado() {
+        if (NO_VIGENTE.equals(estado)){
+            return estado;
         }
+        if (stock == 0){
+            return estado = "Agotado";
+        }
+        if (stock <= 10){
+            return estado = "Stock Bajo";
+        }
+
+        return estado = "Disponible";
     }
     public abstract double calcularPrecioVenta();
     public abstract String getTipo();
