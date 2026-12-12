@@ -6,8 +6,8 @@ public abstract class Insumo {
     private String nombre;
     private double costo;
     private int stock;
-    private String estado;
-    private String zonaAlmacenamiento;
+    private static String estado;
+    private static String zonaAlmacenamiento;
     private double pesoKg;
 
     protected Insumo (String codigoSKU,String nombre, double costo, int stock,String zonaAlmacenamiento,double pesoKg){
@@ -58,13 +58,13 @@ public abstract class Insumo {
     public String getEstado() {return estado;}
 
     public void setEstado(String estado) {
-        this.estado = estado;
+        Insumo.estado = estado;
     }
 
     public String getZonaAlmacenamiento() {return zonaAlmacenamiento;}
 
     public void setZonaAlmacenamiento(String zonaAlmacenamiento) {
-        this.zonaAlmacenamiento = zonaAlmacenamiento;
+        Insumo.zonaAlmacenamiento = zonaAlmacenamiento;
     }
 
     public double getPesoKg() {return pesoKg;}
@@ -81,13 +81,13 @@ public abstract class Insumo {
     public void inicializarEstado(){
         this.estado = "Disponible";
     }
-    public void calcularEstado(){
+    public String calcularEstado(){
         if(this.stock == 0){
-            this.estado = "Agotado";
+            return this.estado = "Agotado";
         } else if (this.stock > 0 && this.stock <=10){
-            this.estado = "Stock Bajo";
+           return this.estado = "Stock Bajo";
         }else {
-            this.estado = "Disponible";
+           return this.estado = "Disponible";
         }
     }
     public abstract double calcularPrecioVenta();
