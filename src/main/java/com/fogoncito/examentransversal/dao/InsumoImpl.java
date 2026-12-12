@@ -1,8 +1,6 @@
 package com.fogoncito.examentransversal.dao;
 
 import com.fogoncito.examentransversal.conexion.ConexionBD;
-import com.fogoncito.examentransversal.dao.InsumoDao;
-import com.fogoncito.examentransversal.dao.PersistenciaException;
 import com.fogoncito.examentransversal.model.Bebestible;
 import com.fogoncito.examentransversal.model.Insumo;
 import com.fogoncito.examentransversal.model.NoPerecible;
@@ -149,24 +147,56 @@ public class InsumoImpl implements InsumoDao {
 
     @Override
     public void actualizar(Insumo insumo) throws PersistenciaException {
-        String sentencia = "UPDATE insumo " +
+        String consulta = "UPDATE insumo " +
                 "SET id_tipo = ?, id_distribuidor = ?, nombre = ?, costo = ?, precio_venta= ?, stock = ?, estado = ?," +
                 "zona_almacenamiento = ?, peso_kg = ?, marca = ?, fecha_elaboracion = ?, fecha_caducidad = ?, es_primera_marca = ?," +
                 "unidad_medida = ?, peso_neto_g = ?, gasificado = ?, formato_envase = ?" +
                 "WHERE codigo_sku = ?";
         try(Connection con = ConexionBD.getConnection();
-            PreparedStatement ps = con.prepareStatement(sentencia)){
-
-
+            PreparedStatement ps = con.prepareStatement(consulta)){
+            //damos los atributos comunes primero
+            ps.setString(3,insumo.getNombre());
+            ps.setDouble(4,insumo.getCosto());
+            ps.setDouble(5,insumo.calcularPrecioVenta());
+            ps.setInt(6,insumo.getStock());
+            ps.setString(7,insumo.calcularEstado());
+            ps.setString(8,insumo.getZonaAlmacenamiento());
+            ps.setDouble(9,insumo.getPesoKg());
+            if (insumo instanceof Perecible perecible){
+                //seteamos los primeros parametros ya que son distintos por cada tipo
+                ps.setInt(1,TIPO_PERECIBLE);
+                ps.setInt(2,TIPO_PERECIBLE);// usamos el mismo atributo ya que cada distribuidor viene conectado por el tipo de insumo
+                ps.setString(10,perecible.getMarca());
+                ps.setDate(11,Date.valueOf(perecible.getFechaElaboracion()));
+                ps.setDate(12,Date.valueOf(perecible.getFechaCaducidad()));
+            } else if (insumo instanceof NoPerecible noPerecible) {
+                ps.setInt(1,TIPO_NO_PERECIBLE);
+                ps.setInt(2,TIPO_NO_PERECIBLE);// usamos el mismo atributo ya que cada distribuidor viene conectado por el tipo de insumo
+                ps.setBoolean(13, noPerecible.esPrimeraMarca());
+                ps.setString(14,noPerecible.getUnidadMedida());
+                ps.setInt(15,noPerecible.getPesoNetoGramos());
+            } else if (insumo instanceof Bebestible bebestible) {
+                ps.setInt(1,TIPO_BEBESTIBLE);
+                ps.setInt(2,TIPO_BEBESTIBLE);// usamos el mismo atributo ya que cada distribuidor viene conectado por el tipo de insumo
+                ps.setBoolean(13, bebestible.esPrimeraMarca());
+                ps.setBoolean(16, bebestible.esPrimeraMarca());
+                ps.setString(17, bebestible.getFormatoEnvase());
+            }else {
+                throw new PersistenciaException("ERROR No se pudo identificar el tipo de insumo");
+            }
+            ps.setString(18, insumo.getCodigoSKU());
+            ps.executeUpdate();
+        } catch (SQLException e) {
+            throw new PersistenciaException("ERROR hubo un error al conectar a la base de datos");
         }
     }
 
     @Override
     public void eliminar(String codigoSKU) throws PersistenciaException {
         // La eliminación se realiza utilizando la clave primaria del Insumo.
-        String sql = "DELETE FROM insumo WHERE codigo_sku = ?";
+        String consulta = "DELETE FROM insumo WHERE codigo_sku = ?";
         try (Connection connection = ConexionBD.getConnection();
-             PreparedStatement sentencia = connection.prepareStatement(sql)) {
+             PreparedStatement sentencia = connection.prepareStatement(consulta)) {
             sentencia.setString(1,codigoSKU);
             int filasAfectadas = sentencia.executeUpdate();
             if (filasAfectadas == 0){ // Si no se modifica ninguna fila, el Codigo solicitado no existe.
