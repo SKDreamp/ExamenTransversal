@@ -24,6 +24,10 @@ public class InsumoRepository {
         }
         return new ArrayList<>();
     }
+    public void guardar(Insumo insumo) throws PersistenciaException {
+        listado.add(insumo);
+        insumoDao.insertar(insumo);
+    }
 
 
 
