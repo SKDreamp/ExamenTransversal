@@ -3,8 +3,10 @@ package com.fogoncito.examentransversal.repository;
 import com.fogoncito.examentransversal.dao.InsumoDao;
 import com.fogoncito.examentransversal.dao.InsumoImpl;
 import com.fogoncito.examentransversal.dao.PersistenciaException;
+import com.fogoncito.examentransversal.model.Distribuidor;
 import com.fogoncito.examentransversal.model.Insumo;
 
+import java.util.ArrayList;
 import java.util.List;
 
 public class InsumoRepository {
@@ -15,4 +17,14 @@ public class InsumoRepository {
         this.insumoDao = new InsumoImpl();
         this.listado = insumoDao.obtenerTodos();
     }
+
+    public List<Insumo>obtenerTodos(){
+        if (!listado.isEmpty()){
+            return listado;
+        }
+        return new ArrayList<>();
+    }
+
+
+
 }
