@@ -169,18 +169,32 @@ public class InsumoImpl implements InsumoDao {
                 ps.setString(10,perecible.getMarca());
                 ps.setDate(11,Date.valueOf(perecible.getFechaElaboracion()));
                 ps.setDate(12,Date.valueOf(perecible.getFechaCaducidad()));
+                ps.setNull(13,Types.BOOLEAN);
+                ps.setNull(14,Types.VARCHAR);
+                ps.setNull(15,Types.INTEGER);
+                ps.setNull(16,Types.BOOLEAN);
+                ps.setNull(17,Types.VARCHAR);
             } else if (insumo instanceof NoPerecible noPerecible) {
                 ps.setInt(1,TIPO_NO_PERECIBLE);
                 ps.setInt(2,TIPO_NO_PERECIBLE);// usamos el mismo atributo ya que cada distribuidor viene conectado por el tipo de insumo
                 ps.setBoolean(13, noPerecible.esPrimeraMarca());
                 ps.setString(14,noPerecible.getUnidadMedida());
                 ps.setInt(15,noPerecible.getPesoNetoGramos());
+
+                ps.setNull(10,Types.VARCHAR);
+                ps.setNull(11,Types.DATE);
+                ps.setNull(12,Types.DATE);
             } else if (insumo instanceof Bebestible bebestible) {
                 ps.setInt(1,TIPO_BEBESTIBLE);
                 ps.setInt(2,TIPO_BEBESTIBLE);// usamos el mismo atributo ya que cada distribuidor viene conectado por el tipo de insumo
                 ps.setBoolean(13, bebestible.esPrimeraMarca());
                 ps.setBoolean(16, bebestible.isGasificado());
                 ps.setString(17, bebestible.getFormatoEnvase());
+                ps.setNull(10,Types.VARCHAR);
+                ps.setNull(11,Types.DATE);
+                ps.setNull(12,Types.DATE);
+                ps.setNull(14,Types.VARCHAR);
+                ps.setNull(15,Types.INTEGER);
             }else {
                 throw new PersistenciaException("ERROR hubo un error al actualizar la base de datos");
             }
