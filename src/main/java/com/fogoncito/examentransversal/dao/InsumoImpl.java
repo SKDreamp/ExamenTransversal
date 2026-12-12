@@ -23,6 +23,10 @@ public class InsumoImpl implements InsumoDao {
      *VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?,?, ?, ?, ?, ?, ?, ?, ?);
      *
      */
+    //Sentencias parametrizadas para la Regla de negocio adicional de NoVigencia
+    private static final String SELECT_VIGENTES    = "SELECT * FROM insumo WHERE estado <> ?";
+    private static final String SELECT_NO_VIGENTES = "SELECT * FROM insumo WHERE estado = ?";
+    private static final String UPDATE_ESTADO      = "UPDATE insumo SET estado = ? WHERE codigo_sku = ?";
 
     //Atributos estaticos para que cada clase tenga un propio insert y  no tener que setear null los demas campos
     public static String INSERT_PERECIBLE = "INSERT INTO insumo (codigo_sku, id_tipo, id_distribuidor,nombre,costo,precio_venta,stock, estado, zona_almacenamiento,peso_kg,marca,fecha_elaboracion,fecha_caducidad) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?)";
@@ -205,7 +209,33 @@ public class InsumoImpl implements InsumoDao {
         }catch (SQLException e) {
             throw new PersistenciaException("Ocurrio un error al actualizar el stock");
         }
+    }
 
+    // nuevo metodo listar por estado para la nueva tabla de NoVigentes
+    private List<Insumo> listarPorEstado(String sql) throws PersistenciaException {
+        try (Connection con = ConexionBD.getConnection();
+             PreparedStatement ps = con.prepareStatement(sql)) {
+            ps.setString(1, Insumo.NO_VIGENTE);// mismo parámetro, distinto operador
+            try (ResultSet rs = ps.executeQuery()) {
+                List<Insumo> lista = new ArrayList<>();
+                while (rs.next()){
+                    lista.add(MapeoInsumo.mapearInsumo(rs));
+                }
+                return lista;
+            }
+        } catch (SQLException e) { throw new PersistenciaException("error al leer de la base de datos"); }
+    }
 
+    // Metodos Separados para Utilizar el metodo listaPorEstado en caso de que este vigente o no vigente.
+    public List<Insumo> obtenerVigentes()   throws PersistenciaException { return listarPorEstado(SELECT_VIGENTES); }
+    public List<Insumo> obtenerNoVigentes() throws PersistenciaException { return listarPorEstado(SELECT_NO_VIGENTES); }
+    // Metodo Para Actualizar el estado de vigencia de los insumos dentro de la base de datos.
+    public void cambiarEstado(String sku, String estado) throws PersistenciaException {
+        try (Connection c = ConexionBD.getConnection();
+             PreparedStatement ps = c.prepareStatement(UPDATE_ESTADO)) {
+            ps.setString(1, estado);
+            ps.setString(2, sku);
+            if (ps.executeUpdate() == 0) throw new PersistenciaException("El SKU no existe");
+        } catch (SQLException e) { throw new PersistenciaException("error al cambiar el estado"); }
     }
 }
