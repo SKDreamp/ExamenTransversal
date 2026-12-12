@@ -182,7 +182,7 @@ public class InsumoImpl implements InsumoDao {
                 ps.setBoolean(16, bebestible.isGasificado());
                 ps.setString(17, bebestible.getFormatoEnvase());
             }else {
-                throw new PersistenciaException("ERROR No se pudo identificar el tipo de insumo");
+                throw new PersistenciaException("ERROR hubo un error al actualizar la base de datos");
             }
             ps.setString(18, insumo.getCodigoSKU());
             ps.executeUpdate();
