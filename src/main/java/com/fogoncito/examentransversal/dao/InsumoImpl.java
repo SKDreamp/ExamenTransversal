@@ -1,6 +1,8 @@
-package com.fogoncito.examentransversal.Dao;
+package com.fogoncito.examentransversal.dao;
 
 import com.fogoncito.examentransversal.conexion.ConexionBD;
+import com.fogoncito.examentransversal.dao.InsumoDao;
+import com.fogoncito.examentransversal.dao.PersistenciaException;
 import com.fogoncito.examentransversal.model.Bebestible;
 import com.fogoncito.examentransversal.model.Insumo;
 import com.fogoncito.examentransversal.model.NoPerecible;
@@ -10,7 +12,7 @@ import java.sql.*;
 import java.util.ArrayList;
 import java.util.List;
 
-public class InsumoImpl implements InsumoDao{
+public class InsumoImpl implements InsumoDao {
     private final static int TIPO_PERECIBLE = 1;
     private final static int TIPO_NO_PERECIBLE = 2;
     private final static int TIPO_BEBESTIBLE = 3;
