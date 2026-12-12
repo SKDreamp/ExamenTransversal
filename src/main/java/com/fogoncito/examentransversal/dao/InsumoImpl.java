@@ -229,12 +229,13 @@ public class InsumoImpl implements InsumoDao {
     // Metodos Separados para Utilizar el metodo listaPorEstado en caso de que este vigente o no vigente.
     public List<Insumo> obtenerVigentes()   throws PersistenciaException { return listarPorEstado(SELECT_VIGENTES); }
     public List<Insumo> obtenerNoVigentes() throws PersistenciaException { return listarPorEstado(SELECT_NO_VIGENTES); }
+
     // Metodo Para Actualizar el estado de vigencia de los insumos dentro de la base de datos.
     public void cambiarEstado(String sku, String estado) throws PersistenciaException {
         try (Connection c = ConexionBD.getConnection();
              PreparedStatement ps = c.prepareStatement(UPDATE_ESTADO)) {
             ps.setString(1, estado);
-            ps.setString(2, sku);
+            ps.setString(2, sku); // parametro para buscar entre codigosSKU
             if (ps.executeUpdate() == 0) throw new PersistenciaException("El SKU no existe");
         } catch (SQLException e) { throw new PersistenciaException("error al cambiar el estado"); }
     }
