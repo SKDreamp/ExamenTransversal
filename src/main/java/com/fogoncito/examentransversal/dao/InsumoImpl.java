@@ -177,4 +177,22 @@ public class InsumoImpl implements InsumoDao {
             throw new PersistenciaException("Ocurrio un error al conectar a la base de datos");
         }
     }
+
+    @Override
+    public void actualizarStock(Insumo insumo,int nuevo_stock) throws PersistenciaException {
+        String consulta = "UPDATE insumo SET stock = ?, estado = ? WHERE codigo_sku = ?";
+
+        try (Connection conn = ConexionBD.getConnection();
+             PreparedStatement ps = conn.prepareStatement(consulta)){
+                ps.setInt(1,nuevo_stock);
+                ps.setString(2,insumo.calcularEstado());
+                ps.setString(3,insumo.getCodigoSKU());
+                int filas = ps.executeUpdate(); //variable para conocer el numero de filas afectadas en caso de ser necesario
+
+        }catch (SQLException e) {
+            throw new PersistenciaException("Ocurrio un error al actualizar el stock");
+        }
+
+
+    }
 }
