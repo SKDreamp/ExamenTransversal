@@ -41,8 +41,8 @@ public class InsumoRepository {
     }
 
     public void actualizar_stock(Insumo insumo, List<Insumo> lista_stock ) throws PersistenciaException {
-        for (int i = 0; i < lista_stock.size(); i++){
-            if (lista_stock.get(i).getCodigoSKU().equals(insumo.getCodigoSKU())){
+        for (int i = 0; i < lista_stock.size(); i++){ // recorre cada elemento en la lista
+            if (lista_stock.get(i).getCodigoSKU().equals(insumo.getCodigoSKU())){ //compara el codigo del objeto de la lista con el objeto que es entregado como parametro
                 int nuevo_stock = lista_stock.get(i).getStock();
                 insumoDao.actualizarStock(insumo, nuevo_stock);
             }
