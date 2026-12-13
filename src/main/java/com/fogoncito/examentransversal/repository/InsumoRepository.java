@@ -65,7 +65,8 @@ public class InsumoRepository {
     public List<Insumo> obtenerNoVigentes() { return listado.stream().filter(i -> !i.isVigente()).toList(); }
 
     public void darDeBaja(String sku) throws PersistenciaException {
-        Insumo i = buscarPorSKU(sku);  i.darDeBaja();
+        Insumo i = buscarPorSKU(sku);
+        i.darDeBaja();
         insumoDao.cambiarEstado(sku, i.getEstado());
     }
     public void reactivar(String sku) throws PersistenciaException {
