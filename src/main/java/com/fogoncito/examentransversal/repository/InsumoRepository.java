@@ -3,7 +3,6 @@ package com.fogoncito.examentransversal.repository;
 import com.fogoncito.examentransversal.dao.InsumoDao;
 import com.fogoncito.examentransversal.dao.InsumoImpl;
 import com.fogoncito.examentransversal.dao.PersistenciaException;
-import com.fogoncito.examentransversal.model.Distribuidor;
 import com.fogoncito.examentransversal.model.Insumo;
 
 import java.util.ArrayList;
@@ -48,7 +47,34 @@ public class InsumoRepository {
             }
         }
     }
-    
+
+    public Insumo buscarPorSKU(String codigoSKU)throws PersistenciaException{
+        for (Insumo insumo : listado) {
+            if (codigoSKU.equalsIgnoreCase(insumo.getCodigoSKU())) {
+                return insumo;
+            } else {
+                throw new PersistenciaException("ERROR Ocurrio un error al buscar el insumo");
+            }
+        }
+        return null;
+    }
+
+    public List<Insumo> obtenerVigentes()   {
+        return listado.stream().filter(Insumo::isVigente).toList();
+    }
+    public List<Insumo> obtenerNoVigentes() { return listado.stream().filter(i -> !i.isVigente()).toList(); }
+
+    public void darDeBaja(String sku) throws PersistenciaException {
+        Insumo i = buscarPorSKU(sku);  i.darDeBaja();
+        insumoDao.cambiarEstado(sku, i.getEstado());
+    }
+    public void reactivar(String sku) throws PersistenciaException {
+        Insumo i = buscarPorSKU(sku);
+        i.reactivar();
+        insumoDao.cambiarEstado(sku, i.getEstado());
+    }
+
+
 
 
 
