@@ -9,6 +9,7 @@ public abstract class Insumo {
     private String estado;
     private String zonaAlmacenamiento;
     private double pesoKg;
+
     public static final String NO_VIGENTE = "No Vigente";
 
 

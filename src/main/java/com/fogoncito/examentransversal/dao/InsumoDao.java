@@ -20,5 +20,14 @@ public interface InsumoDao {
 
     void actualizarStock(Insumo insumo,int nuevo_stock) throws PersistenciaException;
 
+    void cambiarEstado(String sku, String estado) throws PersistenciaException;
+
+    List<Insumo> obtenerVigentes()   throws PersistenciaException;
+
+    List<Insumo> obtenerNoVigentes() throws PersistenciaException;
+
+
+
+
     //metodo para buscar por codigo ?? o por nombre?
 }
