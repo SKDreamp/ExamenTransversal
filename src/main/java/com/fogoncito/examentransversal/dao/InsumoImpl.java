@@ -211,7 +211,7 @@ public class InsumoImpl implements InsumoDao {
         }
     }
 
-    // nuevo metodo listar por estado para la nueva tabla de NoVigentes
+    // nuevo metodo listar por estado para la nueva tabla de NoVigentes privado para usarse solo con los obtenervigente y Obtener noVigente
     private List<Insumo> listarPorEstado(String sql) throws PersistenciaException {
         try (Connection con = ConexionBD.getConnection();
              PreparedStatement ps = con.prepareStatement(sql)) {
@@ -227,10 +227,13 @@ public class InsumoImpl implements InsumoDao {
     }
 
     // Metodos Separados para Utilizar el metodo listaPorEstado en caso de que este vigente o no vigente.
+    @Override
     public List<Insumo> obtenerVigentes()   throws PersistenciaException { return listarPorEstado(SELECT_VIGENTES); }
+    @Override
     public List<Insumo> obtenerNoVigentes() throws PersistenciaException { return listarPorEstado(SELECT_NO_VIGENTES); }
 
     // Metodo Para Actualizar el estado de vigencia de los insumos dentro de la base de datos.
+    @Override
     public void cambiarEstado(String sku, String estado) throws PersistenciaException {
         try (Connection c = ConexionBD.getConnection();
              PreparedStatement ps = c.prepareStatement(UPDATE_ESTADO)) {
