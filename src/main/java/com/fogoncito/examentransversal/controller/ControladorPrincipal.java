@@ -12,6 +12,8 @@ import javafx.fxml.FXML;
 import javafx.scene.control.*;
 import javafx.scene.layout.VBox;
 
+import java.time.LocalDate;
+
 public class ControladorPrincipal {
     private InsumoRepository repo;
     private Insumo insumoEnEdicion; // null = modo registro
@@ -200,5 +202,95 @@ public class ControladorPrincipal {
         } catch (PersistenciaException e) {
             UtilVista.mensajeError(lblMensaje, e.getMessage());
         }
+    }
+
+    // ================= Registrar / guardar edición =================
+
+    private void registrarNuevo() throws PersistenciaException {
+        String tipo = cbTipo.getValue();
+        if (tipo == null) {
+            throw new IllegalArgumentException("Seleccione el tipo de insumo.");
+        }
+        String nombre = leerNombre();
+        double costo = leerDecimal(txtCosto, "El costo debe ser un número mayor a 0.");
+        int stock = leerEntero(txtStock, "El stock debe ser un número entero.");
+        if (stock <= 0) {
+            throw new IllegalArgumentException("Al registrar, el stock debe ser mayor a 0 (el insumo parte como Disponible).");
+        }
+        String zona = leerSeleccion(cbZona, "Seleccione la zona de almacenamiento.");
+        double peso = leerDecimal(txtPesoKg, "El peso (kg) debe ser un número mayor a 0.");
+
+        // El SKU se arma recién cuando el resto de los datos ya es válido
+        String sku = generarSku(nombre);
+        Insumo nuevo;
+        if (Perecible.TIPO.equals(tipo)) {
+            String marca = leerTexto(txtMarca, "La marca no puede estar vacía.");
+            LocalDate[] fechas = leerFechas();
+            nuevo = new Perecible(sku, nombre, costo, stock, zona, peso, marca,
+                    fechas[0].toString(), fechas[1].toString());
+        } else if (NoPerecible.TIPO.equals(tipo)) {
+            String unidad = leerSeleccion(cbUnidadMedida, "Seleccione la unidad de medida.");
+            int pesoNeto = leerPesoNeto();
+            nuevo = new NoPerecible(sku, nombre, costo, stock, zona, peso,
+                    chkPrimeraMarcaNP.isSelected(), unidad, pesoNeto);
+        } else {
+            String formato = leerSeleccion(cbFormatoEnvase, "Seleccione el formato del envase.");
+            nuevo = new Bebestible(sku, nombre, costo, stock, zona, peso,
+                    chkPrimeraMarcaBeb.isSelected(), chkGasificado.isSelected(), formato);
+        }
+
+        // Variantes de la ficha (R2 y R3)
+        ReglasInsumo.validarCantidad(repo, tipo);
+        ReglasInsumo.validarPeso(repo, tipo, peso, null);
+
+        repo.guardar(nuevo);
+        limpiarFormulario();
+        refrescar();
+        UtilVista.mensajeOk(lblMensaje, "Insumo " + sku + " registrado correctamente.");
+    }
+
+    private void guardarEdicion() throws PersistenciaException {
+        Insumo insumo = insumoEnEdicion;
+
+        String nombre = leerNombre();
+        double costo = leerDecimal(txtCosto, "El costo debe ser un número mayor a 0.");
+        int stock = leerEntero(txtStock, "El stock debe ser un número entero.");
+        if (stock < 0) {
+            throw new IllegalArgumentException("El stock no puede ser menor que 0.");
+        }
+        String zona = leerSeleccion(cbZona, "Seleccione la zona de almacenamiento.");
+        double peso = leerDecimal(txtPesoKg, "El peso (kg) debe ser un número mayor a 0.");
+
+        // Se leen y validan los datos propios del subtipo antes de tocar el objeto
+        if (insumo instanceof Perecible p) {
+            String marca = leerTexto(txtMarca, "La marca no puede estar vacía.");
+            LocalDate[] fechas = leerFechas();
+            ReglasInsumo.validarPeso(repo, insumo.getTipo(), peso, insumo);
+            aplicarComunes(insumo, nombre, costo, stock, zona, peso);
+            p.setMarca(marca);
+            p.setFechaElaboracion(fechas[0].toString());
+            p.setFechaCaducidad(fechas[1].toString());
+        } else if (insumo instanceof NoPerecible n) {
+            String unidad = leerSeleccion(cbUnidadMedida, "Seleccione la unidad de medida.");
+            int pesoNeto = leerPesoNeto();
+            ReglasInsumo.validarPeso(repo, insumo.getTipo(), peso, insumo);
+            aplicarComunes(insumo, nombre, costo, stock, zona, peso);
+            n.setUnidadMedida(unidad);
+            n.setPesoNetoGramos(pesoNeto);
+            n.setPrimeraMarca(chkPrimeraMarcaNP.isSelected());
+        } else if (insumo instanceof Bebestible b) {
+            String formato = leerSeleccion(cbFormatoEnvase, "Seleccione el formato del envase.");
+            ReglasInsumo.validarPeso(repo, insumo.getTipo(), peso, insumo);
+            aplicarComunes(insumo, nombre, costo, stock, zona, peso);
+            b.setFormatoEnvase(formato);
+            b.setGasificado(chkGasificado.isSelected());
+            b.setPrimeraMarca(chkPrimeraMarcaBeb.isSelected());
+        }
+
+        repo.actualizar(insumo); // el DAO recalcula el estado según el stock
+        String sku = insumo.getCodigoSKU();
+        limpiarFormulario();
+        refrescar();
+        UtilVista.mensajeOk(lblMensaje, "Insumo " + sku + " actualizado correctamente.");
     }
 }
