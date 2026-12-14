@@ -59,20 +59,34 @@ public class InsumoRepository {
         return null;
     }
 
-    public List<Insumo> obtenerVigentes()   {
-        return listado.stream().filter(Insumo::isVigente).toList();
+    public List<Insumo> obtenerVigentes(){
+        return listado
+                //Toma la colección original llamada listado y la convierte en un flujo de datos (Stream) para poder procesarla de forma secuencial y funcional.
+                .stream()
+                //Filtra los elementos del flujo Por cada elemento evalúa su metodo isVigente()
+                .filter(Insumo::isVigente)
+                //Recopila todos los elementos que pasaron el filtro y los agrupa en una nueva lista inmutable para retornarla.
+                .toList();
     }
-    public List<Insumo> obtenerNoVigentes() { return listado.stream().filter(i -> !i.isVigente()).toList(); }
+    public List<Insumo> obtenerNoVigentes(){
+        return listado
+                //Toma la colección original llamada listado y la convierte en un flujo de datos (Stream) para poder procesarla de forma secuencial y funcional.
+                .stream()
+                //Filtra los elementos del flujo Por cada elemento evalúa su metodo, IsVigente() pero con un signo NOT entonces evalua si es no vigente
+                .filter(i -> !i.isVigente())
+                //Recopila todos los elementos que pasaron el filtro y los agrupa en una nueva lista inmutable para retornarla.
+                .toList();
+    }
 
     public void darDeBaja(String sku) throws PersistenciaException {
-        Insumo i = buscarPorSKU(sku);
-        i.darDeBaja();
-        insumoDao.cambiarEstado(sku, i.getEstado());
+        Insumo insumo = buscarPorSKU(sku);
+        insumo.darDeBaja();
+        insumoDao.cambiarEstado(sku, insumo.getEstado());
     }
     public void reactivar(String sku) throws PersistenciaException {
-        Insumo i = buscarPorSKU(sku);
-        i.reactivar();
-        insumoDao.cambiarEstado(sku, i.getEstado());
+        Insumo insumo = buscarPorSKU(sku);
+        insumo.reactivar();
+        insumoDao.cambiarEstado(sku, insumo.getEstado());
     }
 
 
