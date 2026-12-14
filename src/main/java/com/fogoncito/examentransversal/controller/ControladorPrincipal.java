@@ -87,7 +87,7 @@ public class ControladorPrincipal {
         colZona.setCellValueFactory(c -> new SimpleStringProperty(c.getValue().getZonaAlmacenamiento()));
         colPesoKg.setCellValueFactory(c -> new SimpleStringProperty(UtilVista.kilos(c.getValue().getPesoKg())));
         colCosto.setCellValueFactory(c -> new SimpleStringProperty(UtilVista.dinero(c.getValue().getCosto())));
-        // Valor calculado (C2): depende del subtipo
+        // Valor calculado: depende del subtipo
         colCostoVenta.setCellValueFactory(c -> new SimpleStringProperty(UtilVista.dinero(c.getValue().calcularPrecioVenta())));
 
         limpiarFormulario();
@@ -239,7 +239,6 @@ public class ControladorPrincipal {
                     chkPrimeraMarcaBeb.isSelected(), chkGasificado.isSelected(), formato);
         }
 
-        // Variantes de la ficha (R2 y R3)
         ReglasInsumo.validarCantidad(repo, tipo);
         ReglasInsumo.validarPeso(repo, tipo, peso, null);
 
@@ -449,6 +448,4 @@ public class ControladorPrincipal {
         }
         return true;
     }
-
-
 }
