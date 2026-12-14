@@ -89,4 +89,11 @@ public class ControladorPrincipal {
 
         limpiarFormulario();
     }
+    /** Recarga la tabla con los insumos vigentes. */
+    public void refrescar() {
+        if (repo == null) {
+            return;
+        }
+        tabla.setItems(FXCollections.observableArrayList(repo.obtenerVigentes()));
+    }
 }
