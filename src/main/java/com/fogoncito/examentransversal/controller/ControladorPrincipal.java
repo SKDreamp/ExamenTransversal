@@ -374,5 +374,28 @@ public class ControladorPrincipal {
         }
         return combo.getValue();
     }
+    /** Devuelve {elaboración, caducidad}; la caducidad debe ser posterior a la elaboración. */
+    private LocalDate[] leerFechas() {
+        LocalDate elaboracion = dpFechaElaboracion.getValue();
+        LocalDate caducidad = dpFechaCaducidad.getValue();
+        if (elaboracion == null) {
+            throw new IllegalArgumentException("Seleccione la fecha de elaboración.");
+        }
+        if (caducidad == null) {
+            throw new IllegalArgumentException("Seleccione la fecha de caducidad.");
+        }
+        if (!caducidad.isAfter(elaboracion)) {
+            throw new IllegalArgumentException("La fecha de caducidad debe ser posterior a la fecha de elaboración.");
+        }
+        return new LocalDate[]{elaboracion, caducidad};
+    }
+
+    private LocalDate aFecha(String texto) {
+        try {
+            return LocalDate.parse(texto);
+        } catch (RuntimeException e) {
+            return null;
+        }
+    }
 
 }
