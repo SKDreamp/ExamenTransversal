@@ -9,7 +9,11 @@ import com.fogoncito.examentransversal.repository.InsumoRepository;
 import java.util.List;
 
 /**
- * En este proyecto el distribuidor se asocia por tipo de insumo.
+ * Variantes de la ficha:
+ *   máximo 150 insumos por distribuidor, conviviendo con un tope de 75 kg (suma de pesoKg).
+ *   máximo 100 Perecible, 80 NoPerecible y 120 Bebestible, sin contar los Agotados.
+ *
+ * En este proyecto el distribuidor se asocia por tipo de insumo (ver InsumoImpl: id_distribuidor = id_tipo),
  * por eso los límites se calculan sobre los insumos vigentes del mismo tipo.
  * Cada metodo lanza IllegalArgumentException indicando qué límite falló.
  */
@@ -35,7 +39,7 @@ public final class ReglasInsumo {
         throw new IllegalArgumentException("Tipo de insumo desconocido: " + tipo);
     }
 
-
+    /** Se usa antes de agregar (o reactivar) un insumo del tipo dado: R2 (cantidad) y R3 (capacidad por tipo). */
     public static void validarCantidad(InsumoRepository repo, String tipo) {
         List<Insumo> delTipo = vigentesDelTipo(repo, tipo, null);
 
@@ -52,7 +56,7 @@ public final class ReglasInsumo {
         }
     }
 
-    // la suma de pesoKg de los insumos del distribuidor no puede pasar de 75 kg.
+    /** R2 (peso): la suma de pesoKg de los insumos del distribuidor no puede pasar de 75 kg. */
     public static void validarPeso(InsumoRepository repo, String tipo, double pesoNuevoKg, Insumo excluir) {
         double actual = vigentesDelTipo(repo, tipo, excluir).stream().mapToDouble(Insumo::getPesoKg).sum();
         if (actual + pesoNuevoKg > MAX_PESO_KG_POR_DISTRIBUIDOR + 1e-9) {
