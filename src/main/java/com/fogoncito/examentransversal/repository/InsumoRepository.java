@@ -26,13 +26,13 @@ public class InsumoRepository {
         return new ArrayList<>();
     }
     public void guardar(Insumo insumo) throws PersistenciaException {
-        listado.add(insumo);
         insumoDao.insertar(insumo);
+        listado.add(insumo);
     }
 
     public void eliminar(String codigoSku)throws PersistenciaException{
-        listado.removeIf(insumo -> Objects.equals(codigoSku, insumo.getCodigoSKU()));
         insumoDao.eliminar(codigoSku);
+        listado.removeIf(insumo -> Objects.equals(codigoSku, insumo.getCodigoSKU()));
     }
 
     public void actualizar(Insumo insumo)throws PersistenciaException{
@@ -52,11 +52,10 @@ public class InsumoRepository {
         for (Insumo insumo : listado) {
             if (codigoSKU.equalsIgnoreCase(insumo.getCodigoSKU())) {
                 return insumo;
-            } else {
-                throw new PersistenciaException("ERROR Ocurrio un error al buscar el insumo");
             }
-        }
-        return null;
+
+        } throw new PersistenciaException("ERROR Ocurrio un error al buscar el insumo");
+
     }
 
     public List<Insumo> obtenerVigentes(){
