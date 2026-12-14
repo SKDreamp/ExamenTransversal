@@ -1,11 +1,16 @@
 package com.fogoncito.examentransversal.controller;
 
 import com.fogoncito.examentransversal.model.Insumo;
+import com.fogoncito.examentransversal.repository.InsumoRepository;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
 import javafx.scene.layout.VBox;
 
 public class ControladorPrincipal {
+    private InsumoRepository repo;
+    private Insumo insumoEnEdicion; // null = modo registro
+
+
     // ---- Datos generales
     @FXML private ComboBox<String> cbTipo;
     @FXML private TextField txtCodigo;
@@ -48,4 +53,12 @@ public class ControladorPrincipal {
     @FXML private TableColumn<Insumo, String> colCostoVenta;
 
     @FXML private Label lblMensaje;
+
+    // ================= Inicio =================
+
+    /** Lo llama App después de cargar el FXML (el repositorio se comparte con la vista No Vigentes). */
+    public void setRepositorio(InsumoRepository repo) {
+        this.repo = repo;
+        refrescar();
+    }
 }
