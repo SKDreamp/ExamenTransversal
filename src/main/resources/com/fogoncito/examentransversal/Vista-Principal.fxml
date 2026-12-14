@@ -28,85 +28,95 @@
 
         <!-- Formulario -->
         <VBox spacing="10" prefWidth="340" minWidth="340">
-            <Label text="Datos generales" style="-fx-font-weight: bold;"/>
-            <GridPane hgap="10" vgap="8">
-                <columnConstraints>
-                    <ColumnConstraints minWidth="118"/>
-                    <ColumnConstraints hgrow="ALWAYS"/>
-                </columnConstraints>
-                <Label text="Tipo" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
-                <ComboBox fx:id="cbTipo" promptText="Seleccione" maxWidth="Infinity"
-                          GridPane.rowIndex="0" GridPane.columnIndex="1"/>
-                <Label text="Código SKU" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
-                <TextField fx:id="txtCodigo" promptText="Se genera al registrar" editable="false"
-                           focusTraversable="false" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
-                <Label text="Nombre" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
-                <TextField fx:id="txtNombre" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
-                <Label text="Costo ($)" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
-                <TextField fx:id="txtCosto" GridPane.rowIndex="3" GridPane.columnIndex="1"/>
-                <Label text="Stock" GridPane.rowIndex="4" GridPane.columnIndex="0"/>
-                <TextField fx:id="txtStock" GridPane.rowIndex="4" GridPane.columnIndex="1"/>
-                <Label text="Zona" GridPane.rowIndex="5" GridPane.columnIndex="0"/>
-                <ComboBox fx:id="cbZona" promptText="Seleccione" maxWidth="Infinity"
-                          GridPane.rowIndex="5" GridPane.columnIndex="1"/>
-                <Label text="Peso (kg)" GridPane.rowIndex="6" GridPane.columnIndex="0"/>
-                <TextField fx:id="txtPesoKg" GridPane.rowIndex="6" GridPane.columnIndex="1"/>
-            </GridPane>
-
-            <!-- Solo se muestra si el tipo es Perecible -->
-            <VBox fx:id="boxPerecible" spacing="10" visible="false" managed="false">
-                <Separator/>
-                <Label text="Datos del perecible"/>
+            <VBox fx:id="boxFormulario" spacing="10">
+                <Label text="Datos generales" style="-fx-font-weight: bold;"/>
                 <GridPane hgap="10" vgap="8">
                     <columnConstraints>
                         <ColumnConstraints minWidth="118"/>
                         <ColumnConstraints hgrow="ALWAYS"/>
                     </columnConstraints>
-                    <Label text="Marca" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
-                    <TextField fx:id="txtMarca" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
-                    <Label text="Elaboración" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
-                    <DatePicker fx:id="dpFechaElaboracion" editable="false" maxWidth="Infinity"
-                                GridPane.rowIndex="1" GridPane.columnIndex="1"/>
-                    <Label text="Caducidad" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
-                    <DatePicker fx:id="dpFechaCaducidad" editable="false" maxWidth="Infinity"
-                                GridPane.rowIndex="2" GridPane.columnIndex="1"/>
-                </GridPane>
-            </VBox>
-
-            <!-- Solo se muestra si el tipo es NoPerecible -->
-            <VBox fx:id="boxNoPerecible" spacing="10" visible="false" managed="false">
-                <Separator/>
-                <Label text="Datos del no perecible"/>
-                <GridPane hgap="10" vgap="8">
-                    <columnConstraints>
-                        <ColumnConstraints minWidth="118"/>
-                        <ColumnConstraints hgrow="ALWAYS"/>
-                    </columnConstraints>
-                    <Label text="Unidad de medida" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
-                    <ComboBox fx:id="cbUnidadMedida" promptText="Seleccione" maxWidth="Infinity"
+                    <Label text="Tipo" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                    <ComboBox fx:id="cbTipo" promptText="Seleccione" maxWidth="Infinity"
                               GridPane.rowIndex="0" GridPane.columnIndex="1"/>
-                    <Label text="Peso neto (g)" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
-                    <TextField fx:id="txtPesoNetoGramos" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+                    <Label text="Código SKU" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                    <TextField fx:id="txtCodigo" promptText="Se genera al registrar" editable="false"
+                               focusTraversable="false" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+                    <Label text="Nombre" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+                    <TextField fx:id="txtNombre" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+                    <Label text="Costo ($)" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+                    <TextField fx:id="txtCosto" GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+                    <Label text="Stock" GridPane.rowIndex="4" GridPane.columnIndex="0"/>
+                    <TextField fx:id="txtStock" GridPane.rowIndex="4" GridPane.columnIndex="1"/>
+                    <Label text="Zona" GridPane.rowIndex="5" GridPane.columnIndex="0"/>
+                    <ComboBox fx:id="cbZona" promptText="Seleccione" maxWidth="Infinity"
+                              GridPane.rowIndex="5" GridPane.columnIndex="1"/>
+                    <Label text="Peso (kg)" GridPane.rowIndex="6" GridPane.columnIndex="0"/>
+                    <TextField fx:id="txtPesoKg" GridPane.rowIndex="6" GridPane.columnIndex="1"/>
                 </GridPane>
-                <CheckBox fx:id="chkPrimeraMarcaNP" text="Primera marca"/>
+
+                <!-- Solo se muestra si el tipo es Perecible -->
+                <VBox fx:id="boxPerecible" spacing="10" visible="false" managed="false">
+                    <Separator/>
+                    <Label text="Datos del perecible"/>
+                    <GridPane hgap="10" vgap="8">
+                        <columnConstraints>
+                            <ColumnConstraints minWidth="118"/>
+                            <ColumnConstraints hgrow="ALWAYS"/>
+                        </columnConstraints>
+                        <Label text="Marca" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                        <TextField fx:id="txtMarca" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+                        <Label text="Elaboración" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                        <DatePicker fx:id="dpFechaElaboracion" editable="false" maxWidth="Infinity"
+                                    GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+                        <Label text="Caducidad" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+                        <DatePicker fx:id="dpFechaCaducidad" editable="false" maxWidth="Infinity"
+                                    GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+                    </GridPane>
+                </VBox>
+
+                <!-- Solo se muestra si el tipo es NoPerecible -->
+                <VBox fx:id="boxNoPerecible" spacing="10" visible="false" managed="false">
+                    <Separator/>
+                    <Label text="Datos del no perecible"/>
+                    <GridPane hgap="10" vgap="8">
+                        <columnConstraints>
+                            <ColumnConstraints minWidth="118"/>
+                            <ColumnConstraints hgrow="ALWAYS"/>
+                        </columnConstraints>
+                        <Label text="Unidad de medida" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                        <ComboBox fx:id="cbUnidadMedida" promptText="Seleccione" maxWidth="Infinity"
+                                  GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+                        <Label text="Peso neto (g)" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                        <TextField fx:id="txtPesoNetoGramos" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+                    </GridPane>
+                    <CheckBox fx:id="chkPrimeraMarcaNP" text="Primera marca"/>
+                </VBox>
+
+                <!-- Solo se muestra si el tipo es Bebestible -->
+                <VBox fx:id="boxBebestible" spacing="10" visible="false" managed="false">
+                    <Separator/>
+                    <Label text="Datos del bebestible"/>
+                    <GridPane hgap="10" vgap="8">
+                        <columnConstraints>
+                            <ColumnConstraints minWidth="118"/>
+                            <ColumnConstraints hgrow="ALWAYS"/>
+                        </columnConstraints>
+                        <Label text="Formato de envase" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                        <ComboBox fx:id="cbFormatoEnvase" promptText="Seleccione" maxWidth="Infinity"
+                                  GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+                    </GridPane>
+                    <CheckBox fx:id="chkGasificado" text="Gasificado"/>
+                    <CheckBox fx:id="chkPrimeraMarcaBeb" text="Primera marca"/>
+                </VBox>
+
+                <Separator/>
+                <HBox spacing="8">
+                    <Button fx:id="btnRegistrar" text="Registrar" defaultButton="true"
+                            prefWidth="130" onAction="#onRegistrar"/>
+                    <Button fx:id="btnCancelar" text="Cancelar edición" onAction="#onCancelar"/>
+                </HBox>
             </VBox>
 
-            <!-- Solo se muestra si el tipo es Bebestible -->
-            <VBox fx:id="boxBebestible" spacing="10" visible="false" managed="false">
-                <Separator/>
-                <Label text="Datos del bebestible"/>
-                <GridPane hgap="10" vgap="8">
-                    <columnConstraints>
-                        <ColumnConstraints minWidth="118"/>
-                        <ColumnConstraints hgrow="ALWAYS"/>
-                    </columnConstraints>
-                    <Label text="Formato de envase" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
-                    <ComboBox fx:id="cbFormatoEnvase" promptText="Seleccione" maxWidth="Infinity"
-                              GridPane.rowIndex="0" GridPane.columnIndex="1"/>
-                </GridPane>
-                <CheckBox fx:id="chkGasificado" text="Gasificado"/>
-                <CheckBox fx:id="chkPrimeraMarcaBeb" text="Primera marca"/>
-            </VBox>
             <!-- Reemplaza al formulario al llamar al distribuidor -->
             <VBox fx:id="boxReposicion" spacing="10" visible="false" managed="false">
                 <Label text="Reposición de stock" style="-fx-font-weight: bold;"/>
@@ -159,6 +169,8 @@
                 <Button text="Editar" onAction="#onEditar"/>
                 <Button text="Dar de baja" onAction="#onDarDeBaja"/>
                 <Button text="Eliminar" onAction="#onEliminar"/>
+                <Button fx:id="btnLlamarDistribuidor" text="Llamar al distribuidor" disable="true"
+                        onAction="#onLlamarDistribuidor"/>
             </HBox>
         </VBox>
     </HBox>
