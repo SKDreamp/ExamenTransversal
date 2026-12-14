@@ -1,5 +1,6 @@
 package com.fogoncito.examentransversal.controller;
 
+import com.fogoncito.examentransversal.dao.PersistenciaException;
 import com.fogoncito.examentransversal.model.Insumo;
 import com.fogoncito.examentransversal.repository.InsumoRepository;
 import javafx.beans.property.SimpleStringProperty;
@@ -53,7 +54,58 @@ public class ControladorNoVigentes {
         }
         tabla.setItems(FXCollections.observableArrayList(repo.obtenerNoVigentes()));
     }
-    // Creacion de los botones pendiente...
+    // Creacion de los botones
+
+    @FXML
+    private void onReactivar() {
+        Insumo sel = seleccionado();
+        if (sel == null) {
+            return;
+        }
+        try {
+            // Al volver a vigente nos fijamos en que cumpla con los mismos criterios que un nuevo insumo
+            ReglasInsumo.validarPeso(repo, sel.getTipo(), sel.getPesoKg(), null);
+            if (sel.getStock() > 0) {
+                ReglasInsumo.validarCantidad(repo, sel.getTipo());
+            }
+            repo.reactivar(sel.getCodigoSKU()); // vuelve a (Disponible, Stock Bajo, Agotado)segun su stock
+            refrescar();
+            UtilVista.mensajeOk(lblMensaje, "El insumo " + sel.getCodigoSKU() + " volvió a estar vigente.");
+        } catch (IllegalArgumentException | PersistenciaException e) {
+            UtilVista.mensajeError(lblMensaje, e.getMessage());
+        }
+    }
+
+    @FXML
+    private void onEliminar() {
+        Insumo sel = seleccionado();
+        if (sel == null) {
+            return;
+        }
+        if (!UtilVista.confirmar("¿Eliminar definitivamente el insumo " + sel.getCodigoSKU() + " - "
+                + sel.getNombre() + "?\nEsta acción no se puede deshacer.")) {
+            return;
+        }
+        try {
+            repo.eliminar(sel.getCodigoSKU());
+            refrescar();
+            UtilVista.mensajeOk(lblMensaje, "Insumo " + sel.getCodigoSKU() + " eliminado.");
+        } catch (PersistenciaException e) {
+            UtilVista.mensajeError(lblMensaje, e.getMessage());
+        }
+    }
+
+    private Insumo seleccionado() {
+        if (repo == null) {
+            UtilVista.mensajeError(lblMensaje, "No hay conexión con la base de datos.");
+            return null;
+        }
+        Insumo sel = tabla.getSelectionModel().getSelectedItem();
+        if (sel == null) {
+            UtilVista.mensajeError(lblMensaje, "Seleccione un insumo de la tabla.");
+        }
+        return sel;
+    }
 
 }
 
