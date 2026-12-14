@@ -8,7 +8,7 @@ public class Bebestible extends Insumo implements EsMarca {
 
     private boolean primeraMarca;
     private boolean gasificado;
-    private static String formatoEnvase;
+    private String formatoEnvase;
 
 
     public Bebestible(String codigoSKU, String nombre, double costo, int stock, String zonaAlmacenamiento, double pesoKg,boolean primeraMarca,boolean gasificado, String formatoEnvase) {
@@ -38,7 +38,7 @@ public class Bebestible extends Insumo implements EsMarca {
         if (formatoEnvase == null || formatoEnvase.isBlank()){
             throw new IllegalArgumentException("El formato del envase no puede estar vacio");
         }
-        Bebestible.formatoEnvase = formatoEnvase;
+        this.formatoEnvase = formatoEnvase;
     }
 
     @Override
