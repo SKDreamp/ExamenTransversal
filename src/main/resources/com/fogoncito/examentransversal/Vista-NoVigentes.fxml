@@ -8,7 +8,7 @@
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.VBox?>
 
-<?import java.awt.Insets?>
+
 <VBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
       fx:controller="com.fogoncito.examentransversal.controller.ControladorNoVigentes"
       spacing="12" prefWidth="1240" prefHeight="680" style="-fx-font-size: 13px;">
@@ -20,7 +20,7 @@
     <Label text="Insumos dados de baja. Puede reactivarlos (vuelven al listado principal) o eliminarlos definitivamente."
            wrapText="true"/>
 
-    //tabla
+    <!-- TABLA -->
     <VBox spacing="8" VBox.vgrow="ALWAYS">
         <TableView fx:id="tabla" VBox.vgrow="ALWAYS">
             <placeholder>

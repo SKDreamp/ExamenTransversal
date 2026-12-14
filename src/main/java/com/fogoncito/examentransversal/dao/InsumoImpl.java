@@ -123,7 +123,7 @@ public class InsumoImpl implements InsumoDao {
         String consulta = "UPDATE insumo " +
                 "SET id_tipo = ?, id_distribuidor = ?, nombre = ?, costo = ?, precio_venta= ?, stock = ?, estado = ?," +
                 "zona_almacenamiento = ?, peso_kg = ?, marca = ?, fecha_elaboracion = ?, fecha_caducidad = ?, es_primera_marca = ?," +
-                "unidad_medida = ?, peso_neto_g = ?, gasificado = ?, formato_envase = ?" +
+                "unidad_medida = ?, peso_neto_g = ?, gasificado = ?, formato_envase = ? " +
                 "WHERE codigo_sku = ?";
         try(Connection con = ConexionBD.getConnection();
             PreparedStatement ps = con.prepareStatement(consulta)){
@@ -216,7 +216,7 @@ public class InsumoImpl implements InsumoDao {
         try (Connection con = ConexionBD.getConnection();
              PreparedStatement ps = con.prepareStatement(sql)) {
             ps.setString(1, Insumo.NO_VIGENTE);// mismo parámetro, distinto operador
-            try (ResultSet rs = ps.executeQuery()) {
+            try (ResultSet rs = ps.executeQuery()){
                 List<Insumo> lista = new ArrayList<>();
                 while (rs.next()){
                     lista.add(MapeoInsumo.mapearInsumo(rs));
@@ -228,9 +228,9 @@ public class InsumoImpl implements InsumoDao {
 
     // Metodos Separados para Utilizar el metodo listaPorEstado en caso de que este vigente o no vigente.
     @Override
-    public List<Insumo> obtenerVigentes()   throws PersistenciaException { return listarPorEstado(SELECT_VIGENTES); }
+    public List<Insumo> obtenerVigentes()   throws PersistenciaException { return listarPorEstado(SELECT_VIGENTES);}
     @Override
-    public List<Insumo> obtenerNoVigentes() throws PersistenciaException { return listarPorEstado(SELECT_NO_VIGENTES); }
+    public List<Insumo> obtenerNoVigentes() throws PersistenciaException { return listarPorEstado(SELECT_NO_VIGENTES);}
 
     // Metodo Para Actualizar el estado de vigencia de los insumos dentro de la base de datos.
     @Override

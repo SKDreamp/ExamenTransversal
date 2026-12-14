@@ -7,6 +7,7 @@ module com.fogoncito.examentransversal {
 
     opens com.fogoncito.examentransversal to javafx.fxml;
     exports com.fogoncito.examentransversal;
+    exports com.fogoncito.examentransversal.repository;
     exports com.fogoncito.examentransversal.controller;
     opens com.fogoncito.examentransversal.controller to javafx.fxml;
 }
