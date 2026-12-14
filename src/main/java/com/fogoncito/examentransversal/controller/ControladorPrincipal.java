@@ -398,4 +398,57 @@ public class ControladorPrincipal {
         }
     }
 
+    // ================= Auxiliares de la vista =================
+
+    private void limpiarFormulario() {
+        insumoEnEdicion = null;
+        cbTipo.setDisable(false);
+        cbTipo.setValue(null);
+        txtCodigo.clear();
+        txtNombre.clear();
+        txtCosto.clear();
+        txtStock.clear();
+        cbZona.setValue(null);
+        txtPesoKg.clear();
+        txtMarca.clear();
+        dpFechaElaboracion.setValue(null);
+        dpFechaCaducidad.setValue(null);
+        chkPrimeraMarcaNP.setSelected(false);
+        cbUnidadMedida.setValue(null);
+        txtPesoNetoGramos.clear();
+        chkPrimeraMarcaBeb.setSelected(false);
+        chkGasificado.setSelected(false);
+        cbFormatoEnvase.setValue(null);
+        btnRegistrar.setText("Registrar");
+        mostrarSeccion(null);
+    }
+
+    private void mostrarSeccion(String tipo) {
+        mostrar(boxPerecible, Perecible.TIPO.equals(tipo));
+        mostrar(boxNoPerecible, NoPerecible.TIPO.equals(tipo));
+        mostrar(boxBebestible, Bebestible.TIPO.equals(tipo));
+    }
+
+    private void mostrar(VBox caja, boolean visible) {
+        caja.setVisible(visible);
+        caja.setManaged(visible);
+    }
+
+    private Insumo seleccionado() {
+        Insumo sel = tabla.getSelectionModel().getSelectedItem();
+        if (sel == null) {
+            UtilVista.mensajeError(lblMensaje, "Seleccione un insumo de la tabla.");
+        }
+        return sel;
+    }
+
+    private boolean hayRepositorio() {
+        if (repo == null) {
+            UtilVista.mensajeError(lblMensaje, "No hay conexión con la base de datos.");
+            return false;
+        }
+        return true;
+    }
+
+
 }
