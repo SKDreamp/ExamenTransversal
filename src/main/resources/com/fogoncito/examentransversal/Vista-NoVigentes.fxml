@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<?import java.awt.Insets?>
+<VBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.fogoncito.examentransversal.controller.ControladorNoVigentes"
+      spacing="12" prefWidth="1240" prefHeight="680" style="-fx-font-size: 13px;">
+    <padding>
+        <Insets top="16" right="16" bottom="16" left="16"/>
+    </padding>
+
+    <Label text="El Fogón Familiar — Insumos No Vigentes" style="-fx-font-size: 18px; -fx-font-weight: bold;"/>
+    <Label text="Insumos dados de baja. Puede reactivarlos (vuelven al listado principal) o eliminarlos definitivamente."
+           wrapText="true"/>
+
+    //tabla
+    <VBox spacing="8" VBox.vgrow="ALWAYS">
+        <TableView fx:id="tabla" VBox.vgrow="ALWAYS">
+            <placeholder>
+                <Label text="No hay insumos No Vigentes"/>
+            </placeholder>
+            <columns>
+                <TableColumn fx:id="colSku" text="SKU" prefWidth="80"/>
+                <TableColumn fx:id="colTipo" text="Tipo" prefWidth="120"/>
+                <TableColumn fx:id="colNombre" text="Nombre" prefWidth="220"/>
+                <TableColumn fx:id="colStock" text="Stock" prefWidth="80"/>
+                <TableColumn fx:id="colZona" text="Zona" prefWidth="130"/>
+                <TableColumn fx:id="colPesoKg" text="Peso (kg)" prefWidth="90"/>
+                <TableColumn fx:id="colCosto" text="Costo" prefWidth="110"/>
+                <TableColumn fx:id="colCostoVenta" text="Costo est. venta" prefWidth="140"/>
+            </columns>
+        </TableView>
+        <HBox spacing="8">
+            <Button text="Reactivar" onAction="#onReactivar"/>
+            <Button text="Eliminar definitivamente" onAction="#onEliminar"/>
+        </HBox>
+    </VBox>
+
+     // Area de los mensajes
+    <Label fx:id="lblMensaje" maxWidth="Infinity" minHeight="34" wrapText="true"/>
+</VBox>
