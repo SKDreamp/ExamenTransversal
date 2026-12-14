@@ -1,7 +1,12 @@
 package com.fogoncito.examentransversal.controller;
 
+import com.fogoncito.examentransversal.model.Bebestible;
 import com.fogoncito.examentransversal.model.Insumo;
+import com.fogoncito.examentransversal.model.NoPerecible;
+import com.fogoncito.examentransversal.model.Perecible;
 import com.fogoncito.examentransversal.repository.InsumoRepository;
+import javafx.beans.property.SimpleStringProperty;
+import javafx.collections.FXCollections;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
 import javafx.scene.layout.VBox;
@@ -60,5 +65,28 @@ public class ControladorPrincipal {
     public void setRepositorio(InsumoRepository repo) {
         this.repo = repo;
         refrescar();
+    }
+    @FXML
+    private void initialize() {
+        cbTipo.setItems(FXCollections.observableArrayList(Perecible.TIPO, NoPerecible.TIPO, Bebestible.TIPO));
+        cbZona.setItems(FXCollections.observableArrayList("Bodega", "Refrigerador", "Congelador"));
+        cbUnidadMedida.setItems(FXCollections.observableArrayList("Unidad", "Bolsa", "Caja", "Saco"));
+        cbFormatoEnvase.setItems(FXCollections.observableArrayList("Plástico", "Lata", "Vidrio"));
+
+        // Según el tipo elegido se muestra solo su sección de datos
+        cbTipo.valueProperty().addListener((obs, anterior, tipo) -> mostrarSeccion(tipo));
+
+        colSku.setCellValueFactory(c -> new SimpleStringProperty(c.getValue().getCodigoSKU()));
+        colTipo.setCellValueFactory(c -> new SimpleStringProperty(c.getValue().getTipo()));
+        colNombre.setCellValueFactory(c -> new SimpleStringProperty(c.getValue().getNombre()));
+        colStock.setCellValueFactory(c -> new SimpleStringProperty(String.valueOf(c.getValue().getStock())));
+        colEstado.setCellValueFactory(c -> new SimpleStringProperty(c.getValue().getEstado()));
+        colZona.setCellValueFactory(c -> new SimpleStringProperty(c.getValue().getZonaAlmacenamiento()));
+        colPesoKg.setCellValueFactory(c -> new SimpleStringProperty(UtilVista.kilos(c.getValue().getPesoKg())));
+        colCosto.setCellValueFactory(c -> new SimpleStringProperty(UtilVista.dinero(c.getValue().getCosto())));
+        // Valor calculado (C2): depende del subtipo
+        colCostoVenta.setCellValueFactory(c -> new SimpleStringProperty(UtilVista.dinero(c.getValue().calcularPrecioVenta())));
+
+        limpiarFormulario();
     }
 }
