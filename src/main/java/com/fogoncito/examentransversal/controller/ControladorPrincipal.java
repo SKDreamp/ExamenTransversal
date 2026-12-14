@@ -1,5 +1,6 @@
 package com.fogoncito.examentransversal.controller;
 
+import com.fogoncito.examentransversal.dao.PersistenciaException;
 import com.fogoncito.examentransversal.model.Bebestible;
 import com.fogoncito.examentransversal.model.Insumo;
 import com.fogoncito.examentransversal.model.NoPerecible;
@@ -95,5 +96,109 @@ public class ControladorPrincipal {
             return;
         }
         tabla.setItems(FXCollections.observableArrayList(repo.obtenerVigentes()));
+    }
+    // ================= Acciones De los Botones =================
+
+    @FXML
+    private void onRegistrar() {
+        if (!hayRepositorio()) {
+            return;
+        }
+        try {
+            if (insumoEnEdicion == null) {
+                registrarNuevo();
+            } else {
+                guardarEdicion();
+            }
+        } catch (IllegalArgumentException | PersistenciaException e) {
+            UtilVista.mensajeError(lblMensaje, e.getMessage());
+        }
+    }
+
+    @FXML
+    private void onCancelar() {
+        boolean estabaEditando = insumoEnEdicion != null;
+        limpiarFormulario();
+        lblMensaje.setText(estabaEditando ? "Edición cancelada." : "");
+    }
+
+    @FXML
+    private void onEditar() {
+        Insumo sel = seleccionado();
+        if (sel == null) {
+            return;
+        }
+        limpiarFormulario();
+        insumoEnEdicion = sel;
+
+        cbTipo.setValue(sel.getTipo());
+        cbTipo.setDisable(true); // el tipo no se cambia al editar
+        txtCodigo.setText(sel.getCodigoSKU()); // el SKU no es editable
+        txtNombre.setText(sel.getNombre());
+        txtCosto.setText(UtilVista.numero(sel.getCosto()));
+        txtStock.setText(String.valueOf(sel.getStock()));
+        cbZona.setValue(sel.getZonaAlmacenamiento());
+        txtPesoKg.setText(UtilVista.numero(sel.getPesoKg()));
+
+        if (sel instanceof Perecible p) {
+            txtMarca.setText(p.getMarca());
+            dpFechaElaboracion.setValue(aFecha(p.getFechaElaboracion()));
+            dpFechaCaducidad.setValue(aFecha(p.getFechaCaducidad()));
+        } else if (sel instanceof NoPerecible n) {
+            chkPrimeraMarcaNP.setSelected(n.esPrimeraMarca());
+            cbUnidadMedida.setValue(n.getUnidadMedida());
+            txtPesoNetoGramos.setText(String.valueOf(n.getPesoNetoGramos()));
+        } else if (sel instanceof Bebestible b) {
+            chkPrimeraMarcaBeb.setSelected(b.esPrimeraMarca());
+            chkGasificado.setSelected(b.isGasificado());
+            cbFormatoEnvase.setValue(b.getFormatoEnvase());
+        }
+
+        btnRegistrar.setText("Guardar cambios");
+        UtilVista.mensajeOk(lblMensaje, "Editando el insumo " + sel.getCodigoSKU() + ".");
+    }
+
+    @FXML
+    private void onDarDeBaja() {
+        Insumo sel = seleccionado();
+        if (sel == null) {
+            return;
+        }
+        if (!UtilVista.confirmar("¿Dar de baja el insumo " + sel.getCodigoSKU() + " - " + sel.getNombre()
+                + "?\nPasará a la lista de No Vigentes.")) {
+            return;
+        }
+        try {
+            repo.darDeBaja(sel.getCodigoSKU());
+            if (insumoEnEdicion == sel) {
+                limpiarFormulario();
+            }
+            refrescar();
+            UtilVista.mensajeOk(lblMensaje, "El insumo " + sel.getCodigoSKU() + " pasó a No Vigente.");
+        } catch (PersistenciaException e) {
+            UtilVista.mensajeError(lblMensaje, e.getMessage());
+        }
+    }
+
+    @FXML
+    private void onEliminar() {
+        Insumo sel = seleccionado();
+        if (sel == null) {
+            return;
+        }
+        if (!UtilVista.confirmar("¿Eliminar definitivamente el insumo " + sel.getCodigoSKU() + " - "
+                + sel.getNombre() + "?")) {
+            return;
+        }
+        try {
+            repo.eliminar(sel.getCodigoSKU());
+            if (insumoEnEdicion == sel) {
+                limpiarFormulario();
+            }
+            refrescar();
+            UtilVista.mensajeOk(lblMensaje, "Insumo " + sel.getCodigoSKU() + " eliminado.");
+        } catch (PersistenciaException e) {
+            UtilVista.mensajeError(lblMensaje, e.getMessage());
+        }
     }
 }
