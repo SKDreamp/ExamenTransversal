@@ -107,13 +107,37 @@
                 <CheckBox fx:id="chkGasificado" text="Gasificado"/>
                 <CheckBox fx:id="chkPrimeraMarcaBeb" text="Primera marca"/>
             </VBox>
-
-            <Separator/>
-            <HBox spacing="8">
-                <Button fx:id="btnRegistrar" text="Registrar" defaultButton="true"
-                        prefWidth="130" onAction="#onRegistrar"/>
-                <Button fx:id="btnCancelar" text="Cancelar edición" onAction="#onCancelar"/>
-            </HBox>
+            <!-- Reemplaza al formulario al llamar al distribuidor -->
+            <VBox fx:id="boxReposicion" spacing="10" visible="false" managed="false">
+                <Label text="Reposición de stock" style="-fx-font-weight: bold;"/>
+                <GridPane hgap="10" vgap="8">
+                    <columnConstraints>
+                        <ColumnConstraints minWidth="118"/>
+                        <ColumnConstraints hgrow="ALWAYS"/>
+                    </columnConstraints>
+                    <Label text="Código SKU" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                    <TextField fx:id="txtRepSku" editable="false" focusTraversable="false"
+                               GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+                    <Label text="Nombre" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                    <TextField fx:id="txtRepNombre" editable="false" focusTraversable="false"
+                               GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+                    <Label text="Stock actual" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+                    <TextField fx:id="txtRepStockActual" editable="false" focusTraversable="false"
+                               GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+                    <Label text="Stock a añadir" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+                    <TextField fx:id="txtRepCantidad" promptText="Cantidad (entero)"
+                               GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+                    <Label text="Stock resultante" GridPane.rowIndex="4" GridPane.columnIndex="0"/>
+                    <Label fx:id="lblRepResultante" style="-fx-font-weight: bold;"
+                           GridPane.rowIndex="4" GridPane.columnIndex="1"/>
+                </GridPane>
+                <Separator/>
+                <HBox spacing="8">
+                    <Button text="Confirmar reposición" defaultButton="true" prefWidth="160"
+                            onAction="#onConfirmarReposicion"/>
+                    <Button text="Cancelar" onAction="#onCancelarReposicion"/>
+                </HBox>
+            </VBox>
         </VBox>
 
         <!-- Tabla -->

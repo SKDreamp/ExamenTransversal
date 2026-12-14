@@ -1,10 +1,7 @@
 package com.fogoncito.examentransversal.controller;
 
 import com.fogoncito.examentransversal.dao.PersistenciaException;
-import com.fogoncito.examentransversal.model.Bebestible;
-import com.fogoncito.examentransversal.model.Insumo;
-import com.fogoncito.examentransversal.model.NoPerecible;
-import com.fogoncito.examentransversal.model.Perecible;
+import com.fogoncito.examentransversal.model.*;
 import com.fogoncito.examentransversal.repository.InsumoRepository;
 import javafx.beans.property.SimpleStringProperty;
 import javafx.collections.FXCollections;
@@ -13,10 +10,12 @@ import javafx.scene.control.*;
 import javafx.scene.layout.VBox;
 
 import java.time.LocalDate;
+import java.util.List;
 
 public class ControladorPrincipal {
     private InsumoRepository repo;
     private Insumo insumoEnEdicion; // null = modo registro
+    private Insumo insumoEnReposicion; // null = formulario normal
 
 
     // ---- Datos generales
@@ -45,6 +44,16 @@ public class ControladorPrincipal {
     @FXML private CheckBox chkPrimeraMarcaBeb;
     @FXML private CheckBox chkGasificado;
     @FXML private ComboBox<String> cbFormatoEnvase;
+
+    // ---- Reposición de stock (Llamar al distribuidor)
+    @FXML private VBox boxFormulario;
+    @FXML private VBox boxReposicion;
+    @FXML private Button btnLlamarDistribuidor;
+    @FXML private TextField txtRepSku;
+    @FXML private TextField txtRepNombre;
+    @FXML private TextField txtRepStockActual;
+    @FXML private TextField txtRepCantidad;
+    @FXML private Label lblRepResultante;
 
     @FXML private Button btnRegistrar;
 
@@ -89,6 +98,17 @@ public class ControladorPrincipal {
         colCosto.setCellValueFactory(c -> new SimpleStringProperty(UtilVista.dinero(c.getValue().getCosto())));
         // Valor calculado: depende del subtipo
         colCostoVenta.setCellValueFactory(c -> new SimpleStringProperty(UtilVista.dinero(c.getValue().calcularPrecioVenta())));
+
+        // El botón del distribuidor solo se activa con un insumo seleccionado
+        btnLlamarDistribuidor.disableProperty().bind(
+                tabla.getSelectionModel().selectedItemProperty().isNull());
+        // Si se elige otro insumo mientras se repone, se vuelve al formulario normal
+        tabla.getSelectionModel().selectedItemProperty().addListener((obs, antes, ahora) -> {
+            if (insumoEnReposicion != null && ahora != insumoEnReposicion) {
+                cerrarReposicion();
+            }
+        });
+        txtRepCantidad.textProperty().addListener((obs, a, n) -> actualizarResultante());
 
         limpiarFormulario();
     }
@@ -201,6 +221,99 @@ public class ControladorPrincipal {
             UtilVista.mensajeOk(lblMensaje, "Insumo " + sel.getCodigoSKU() + " eliminado.");
         } catch (PersistenciaException e) {
             UtilVista.mensajeError(lblMensaje, e.getMessage());
+        }
+    }
+
+
+    // ================= Llamar al distribuidor (reposición de stock) =================
+
+    @FXML
+    private void onLlamarDistribuidor() {
+        if (!hayRepositorio()) {
+            return;
+        }
+        Insumo sel = seleccionado();
+        if (sel == null) {
+            return;
+        }
+        limpiarFormulario(); // descarta una edición en curso
+        insumoEnReposicion = sel;
+        txtRepSku.setText(sel.getCodigoSKU());
+        txtRepNombre.setText(sel.getNombre());
+        txtRepStockActual.setText(String.valueOf(sel.getStock()));
+        txtRepCantidad.clear();
+        lblRepResultante.setText(String.valueOf(sel.getStock()));
+        mostrar(boxFormulario, false);
+        mostrar(boxReposicion, true);
+        btnLlamarDistribuidor.disableProperty().unbind();
+        btnLlamarDistribuidor.setDisable(true);
+        txtRepCantidad.requestFocus();
+        UtilVista.mensajeOk(lblMensaje, "Llamando al distribuidor por " + sel.getCodigoSKU() + " - " + sel.getNombre() + ".");
+    }
+
+    @FXML
+    private void onConfirmarReposicion() {
+        Insumo insumo = insumoEnReposicion;
+        if (insumo == null || !hayRepositorio()) {
+            return;
+        }
+        int stockAnterior = insumo.getStock();
+        try {
+            int cantidad = leerEntero(txtRepCantidad, "La cantidad a añadir debe ser un número entero.");
+            if (cantidad <= 0) {
+                throw new IllegalArgumentException("La cantidad a añadir debe ser mayor a 0.");
+            }
+            if ((long) stockAnterior + cantidad > Integer.MAX_VALUE) {
+                throw new IllegalArgumentException("La cantidad es demasiado grande.");
+            }
+            Distribuidor distribuidor = new Distribuidor("", "Distribuidor " + insumo.getTipo());
+            distribuidor.agregarInsumo(insumo);
+            if (!distribuidor.reponerStock(insumo.getCodigoSKU(), cantidad)) {
+                throw new IllegalArgumentException("No se pudo reponer el stock.");
+            }
+            try {
+                repo.actualizar_stock(insumo, List.of(insumo)); // guarda el stock y recalcula el estado
+            } catch (PersistenciaException e) {
+                insumo.setStock(stockAnterior); // si falla la BD, se revierte el cambio en memoria
+                throw e;
+            }
+            String sku = insumo.getCodigoSKU();
+            int nuevo = insumo.getStock();
+            cerrarReposicion();
+            refrescar();
+            UtilVista.mensajeOk(lblMensaje, "Stock de " + sku + " repuesto: " + stockAnterior + " → " + nuevo + ".");
+        } catch (IllegalArgumentException | PersistenciaException e) {
+            UtilVista.mensajeError(lblMensaje, e.getMessage());
+        }
+    }
+
+    @FXML
+    private void onCancelarReposicion() {
+        cerrarReposicion();
+        lblMensaje.setText("Reposición cancelada.");
+    }
+
+    /** Vuelve al formulario normal y reactiva el botón según la selección de la tabla. */
+    private void cerrarReposicion() {
+        insumoEnReposicion = null;
+        txtRepCantidad.clear();
+        mostrar(boxReposicion, false);
+        mostrar(boxFormulario, true);
+        btnLlamarDistribuidor.disableProperty().bind(
+                tabla.getSelectionModel().selectedItemProperty().isNull());
+    }
+
+    private void actualizarResultante() {
+        if (insumoEnReposicion == null) {
+            return;
+        }
+        try {
+            int cantidad = Integer.parseInt(txtRepCantidad.getText().trim());
+            lblRepResultante.setText(cantidad > 0
+                    ? String.valueOf((long) insumoEnReposicion.getStock() + cantidad)
+                    : String.valueOf(insumoEnReposicion.getStock()));
+        } catch (NumberFormatException e) {
+            lblRepResultante.setText(String.valueOf(insumoEnReposicion.getStock()));
         }
     }
 
