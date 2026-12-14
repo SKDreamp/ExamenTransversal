@@ -43,6 +43,6 @@
         </HBox>
     </VBox>
 
-     // Area de los mensajes
+     <!-- AREA DE LOS MENSAJES -->
     <Label fx:id="lblMensaje" maxWidth="Infinity" minHeight="34" wrapText="true"/>
 </VBox>
