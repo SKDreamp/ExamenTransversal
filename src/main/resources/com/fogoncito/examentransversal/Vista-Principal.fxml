@@ -1,16 +1,144 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
 <?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.CheckBox?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.DatePicker?>
 <?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.VBox?>
 
-<?import javafx.scene.control.Button?>
-<VBox alignment="CENTER" spacing="20.0" xmlns:fx="http://javafx.com/fxml"
-      fx:controller="com.fogoncito.examentransversal.controller.ControladorPrincipal">
+<VBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.fogoncito.examentransversal.controller.ControladorPrincipal"
+      spacing="12" prefWidth="1240" prefHeight="680" style="-fx-font-size: 13px;">
     <padding>
-        <Insets bottom="20.0" left="20.0" right="20.0" top="20.0"/>
+        <Insets top="16" right="16" bottom="16" left="16"/>
     </padding>
 
-    <Label fx:id="welcomeText"/>
-    <Button text="Hello!" onAction="#onHelloButtonClick"/>
+    <Label text="El Fogón Familiar — Control de insumos" style="-fx-font-size: 18px; -fx-font-weight: bold;"/>
+
+    <HBox spacing="16" VBox.vgrow="ALWAYS">
+
+        <!-- Formulario -->
+        <VBox spacing="10" prefWidth="340" minWidth="340">
+            <Label text="Datos generales" style="-fx-font-weight: bold;"/>
+            <GridPane hgap="10" vgap="8">
+                <columnConstraints>
+                    <ColumnConstraints minWidth="118"/>
+                    <ColumnConstraints hgrow="ALWAYS"/>
+                </columnConstraints>
+                <Label text="Tipo" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                <ComboBox fx:id="cbTipo" promptText="Seleccione" maxWidth="Infinity"
+                          GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+                <Label text="Código SKU" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                <TextField fx:id="txtCodigo" promptText="Se genera al registrar" editable="false"
+                           focusTraversable="false" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+                <Label text="Nombre" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+                <TextField fx:id="txtNombre" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+                <Label text="Costo ($)" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+                <TextField fx:id="txtCosto" GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+                <Label text="Stock" GridPane.rowIndex="4" GridPane.columnIndex="0"/>
+                <TextField fx:id="txtStock" GridPane.rowIndex="4" GridPane.columnIndex="1"/>
+                <Label text="Zona" GridPane.rowIndex="5" GridPane.columnIndex="0"/>
+                <ComboBox fx:id="cbZona" promptText="Seleccione" maxWidth="Infinity"
+                          GridPane.rowIndex="5" GridPane.columnIndex="1"/>
+                <Label text="Peso (kg)" GridPane.rowIndex="6" GridPane.columnIndex="0"/>
+                <TextField fx:id="txtPesoKg" GridPane.rowIndex="6" GridPane.columnIndex="1"/>
+            </GridPane>
+
+            <!-- Solo se muestra si el tipo es Perecible -->
+            <VBox fx:id="boxPerecible" spacing="10" visible="false" managed="false">
+                <Separator/>
+                <Label text="Datos del perecible"/>
+                <GridPane hgap="10" vgap="8">
+                    <columnConstraints>
+                        <ColumnConstraints minWidth="118"/>
+                        <ColumnConstraints hgrow="ALWAYS"/>
+                    </columnConstraints>
+                    <Label text="Marca" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                    <TextField fx:id="txtMarca" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+                    <Label text="Elaboración" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                    <DatePicker fx:id="dpFechaElaboracion" editable="false" maxWidth="Infinity"
+                                GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+                    <Label text="Caducidad" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+                    <DatePicker fx:id="dpFechaCaducidad" editable="false" maxWidth="Infinity"
+                                GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+                </GridPane>
+            </VBox>
+
+            <!-- Solo se muestra si el tipo es NoPerecible -->
+            <VBox fx:id="boxNoPerecible" spacing="10" visible="false" managed="false">
+                <Separator/>
+                <Label text="Datos del no perecible"/>
+                <GridPane hgap="10" vgap="8">
+                    <columnConstraints>
+                        <ColumnConstraints minWidth="118"/>
+                        <ColumnConstraints hgrow="ALWAYS"/>
+                    </columnConstraints>
+                    <Label text="Unidad de medida" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                    <ComboBox fx:id="cbUnidadMedida" promptText="Seleccione" maxWidth="Infinity"
+                              GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+                    <Label text="Peso neto (g)" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                    <TextField fx:id="txtPesoNetoGramos" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+                </GridPane>
+                <CheckBox fx:id="chkPrimeraMarcaNP" text="Primera marca"/>
+            </VBox>
+
+            <!-- Solo se muestra si el tipo es Bebestible -->
+            <VBox fx:id="boxBebestible" spacing="10" visible="false" managed="false">
+                <Separator/>
+                <Label text="Datos del bebestible"/>
+                <GridPane hgap="10" vgap="8">
+                    <columnConstraints>
+                        <ColumnConstraints minWidth="118"/>
+                        <ColumnConstraints hgrow="ALWAYS"/>
+                    </columnConstraints>
+                    <Label text="Formato de envase" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                    <ComboBox fx:id="cbFormatoEnvase" promptText="Seleccione" maxWidth="Infinity"
+                              GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+                </GridPane>
+                <CheckBox fx:id="chkGasificado" text="Gasificado"/>
+                <CheckBox fx:id="chkPrimeraMarcaBeb" text="Primera marca"/>
+            </VBox>
+
+            <Separator/>
+            <HBox spacing="8">
+                <Button fx:id="btnRegistrar" text="Registrar" defaultButton="true"
+                        prefWidth="130" onAction="#onRegistrar"/>
+                <Button fx:id="btnCancelar" text="Cancelar edición" onAction="#onCancelar"/>
+            </HBox>
+        </VBox>
+
+        <!-- Tabla -->
+        <VBox spacing="8" HBox.hgrow="ALWAYS">
+            <TableView fx:id="tabla" VBox.vgrow="ALWAYS">
+                <columns>
+                    <TableColumn fx:id="colSku" text="SKU" prefWidth="64"/>
+                    <TableColumn fx:id="colTipo" text="Tipo" prefWidth="96"/>
+                    <TableColumn fx:id="colNombre" text="Nombre" prefWidth="150"/>
+                    <TableColumn fx:id="colStock" text="Stock" prefWidth="56"/>
+                    <TableColumn fx:id="colEstado" text="Estado" prefWidth="90"/>
+                    <TableColumn fx:id="colZona" text="Zona" prefWidth="96"/>
+                    <TableColumn fx:id="colPesoKg" text="Peso (kg)" prefWidth="80"/>
+                    <TableColumn fx:id="colCosto" text="Costo" prefWidth="80"/>
+                    <TableColumn fx:id="colCostoVenta" text="Costo est. venta" prefWidth="130"/>
+                </columns>
+            </TableView>
+            <HBox spacing="8">
+                <Button text="Editar" onAction="#onEditar"/>
+                <Button text="Dar de baja" onAction="#onDarDeBaja"/>
+                <Button text="Eliminar" onAction="#onEliminar"/>
+            </HBox>
+        </VBox>
+    </HBox>
+
+    <!-- Área de mensajes -->
+    <Label fx:id="lblMensaje" maxWidth="Infinity" minHeight="34" wrapText="true"/>
 </VBox>
