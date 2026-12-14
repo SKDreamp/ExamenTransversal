@@ -293,4 +293,30 @@ public class ControladorPrincipal {
         refrescar();
         UtilVista.mensajeOk(lblMensaje, "Insumo " + sku + " actualizado correctamente.");
     }
+    private void aplicarComunes(Insumo i, String nombre, double costo, int stock, String zona, double peso) {
+        i.setNombre(nombre);
+        i.setCosto(costo);
+        i.setStock(stock);
+        i.setZonaAlmacenamiento(zona);
+        i.setPesoKg(peso);
+    }
+
+    
+    private String generarSku(String nombre) {
+        String inicial = nombre.substring(0, 1).toUpperCase();
+        int mayor = 0;
+        for (Insumo i : repo.obtenerTodos()) {
+            String sku = i.getCodigoSKU();
+            int guion = sku.lastIndexOf('-');
+            if (guion >= 0) {
+                try {
+                    mayor = Math.max(mayor, Integer.parseInt(sku.substring(guion + 1)));
+                } catch (NumberFormatException ignorado) {
+                    // un SKU con otro formato no cuenta para el correlativo
+                }
+            }
+        }
+        return String.format("%s-%02d", inicial, mayor + 1);
+    }
+
 }
