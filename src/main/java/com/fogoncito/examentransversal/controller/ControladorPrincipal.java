@@ -319,4 +319,60 @@ public class ControladorPrincipal {
         return String.format("%s-%02d", inicial, mayor + 1);
     }
 
+    // ================= Lectura y validación de campos =================
+
+    private String leerNombre() {
+        String nombre = leerTexto(txtNombre, "El nombre no puede estar vacío.");
+        if (!Character.isLetter(nombre.charAt(0))) {
+            throw new IllegalArgumentException("El nombre debe comenzar con una letra (se usa para el código SKU).");
+        }
+        if (nombre.length() > 80) {
+            throw new IllegalArgumentException("El nombre no puede superar los 80 caracteres.");
+        }
+        return nombre;
+    }
+
+    private String leerTexto(TextField campo, String mensaje) {
+        String texto = campo.getText() == null ? "" : campo.getText().trim();
+        if (texto.isEmpty()) {
+            throw new IllegalArgumentException(mensaje);
+        }
+        return texto;
+    }
+
+    private double leerDecimal(TextField campo, String mensaje) {
+        try {
+            double valor = Double.parseDouble(campo.getText().trim().replace(',', '.'));
+            if (Double.isNaN(valor) || Double.isInfinite(valor) || valor <= 0) {
+                throw new IllegalArgumentException(mensaje);
+            }
+            return valor;
+        } catch (NumberFormatException e) {
+            throw new IllegalArgumentException(mensaje);
+        }
+    }
+
+    private int leerEntero(TextField campo, String mensaje) {
+        try {
+            return Integer.parseInt(campo.getText().trim());
+        } catch (NumberFormatException e) {
+            throw new IllegalArgumentException(mensaje);
+        }
+    }
+
+    private int leerPesoNeto() {
+        int gramos = leerEntero(txtPesoNetoGramos, "El peso neto (g) debe ser un número entero.");
+        if (gramos <= 0 || gramos > 75000) {
+            throw new IllegalArgumentException("El peso neto debe ser mayor a 0 y como máximo 75.000 g.");
+        }
+        return gramos;
+    }
+
+    private String leerSeleccion(ComboBox<String> combo, String mensaje) {
+        if (combo.getValue() == null) {
+            throw new IllegalArgumentException(mensaje);
+        }
+        return combo.getValue();
+    }
+
 }
