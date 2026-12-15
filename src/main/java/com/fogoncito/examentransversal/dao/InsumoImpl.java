@@ -157,6 +157,8 @@ public class InsumoImpl implements InsumoDao {
                 ps.setNull(10,Types.VARCHAR);
                 ps.setNull(11,Types.DATE);
                 ps.setNull(12,Types.DATE);
+                ps.setNull(16,Types.BOOLEAN);
+                ps.setNull(17,Types.VARCHAR);
             } else if (insumo instanceof Bebestible bebestible) {
                 ps.setInt(1,TIPO_BEBESTIBLE);
                 ps.setInt(2,TIPO_BEBESTIBLE);// usamos el mismo atributo ya que cada distribuidor viene conectado por el tipo de insumo
